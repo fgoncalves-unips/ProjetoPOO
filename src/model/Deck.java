@@ -53,8 +53,10 @@ public class Deck {
      * @return card taken from the deck, or null if the deck is empty
      */
     public Card draw() {
-        // TODO: implement
-        return null;
+        if (cards.isEmpty()) {
+            return null;
+        }
+        return cards.remove(0);
     }
 
     /**
@@ -63,8 +65,7 @@ public class Deck {
      * @return number of cards left
      */
     public int size() {
-        // TODO: implement
-        return 0;
+        return cards.size();
     }
 
     /**

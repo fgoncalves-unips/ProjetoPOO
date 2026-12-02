@@ -52,7 +52,9 @@ public class Player {
      * The player gets 5 points, the turn counter goes up and the player can buy again.
      */
     public void startNewTurn() {
-        // TODO: implement
+        earnPoints(POINTS_PER_TURN);
+        this.turnsPlayed++;
+        this.boughtThisTurn = false;
     }
 
     /**
@@ -62,7 +64,9 @@ public class Player {
      * @param amount points to add
      */
     public void earnPoints(int amount) {
-        // TODO: implement
+        if (amount > 0) {
+            this.points += amount;
+        }
     }
 
     /**
@@ -73,8 +77,11 @@ public class Player {
      * @return true if the player had enough points and they were spent
      */
     public boolean spendPoints(int amount) {
-        // TODO: implement
-        return false;
+        if (amount < 0 || this.points < amount) {
+            return false;
+        }
+        this.points -= amount;
+        return true;
     }
 
     /**
@@ -119,8 +126,7 @@ public class Player {
      * @return final score
      */
     public int calculateFinalScore() {
-        // TODO: implement
-        return 0;
+        return Math.max(0, this.life) + this.points;
     }
 
     /**

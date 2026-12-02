@@ -3,39 +3,39 @@ package model;
 import java.util.Random;
 
 /**
- * Six-sided die used in the battles.
+ * Six-sided dice used in the battles.
  */
-public class Die {
+public class Dice {
 
-    /** Number of faces of the die. */
+    /** Number of faces of the dice. */
     public static final int FACES = 6;
 
     private Random random;
 
-    // 0 means the die was not rolled yet
+    // 0 means the dice was not rolled yet
     private int lastResult;
 
     /**
-     * Creates a new die that was not rolled yet.
+     * Creates a new dice that was not rolled yet.
      */
-    public Die() {
+    public Dice() {
         this.random = new Random();
         this.lastResult = 0;
     }
 
     /**
-     * Rolls the die and keeps the result as the last result.
+     * Rolls the dice and keeps the result as the last result.
      * The result is a random number from 1 to 6, using java.util.Random.
      *
      * @return result of the roll (1 to 6)
      */
     public int roll() {
-        // TODO: implement
-        return 0;
+        this.lastResult = random.nextInt(FACES) + 1;
+        return this.lastResult;
     }
 
     /**
-     * @return result of the last roll, or 0 if the die was not rolled yet
+     * @return result of the last roll, or 0 if the dice was not rolled yet
      */
     public int getLastResult() {
         return lastResult;
@@ -51,8 +51,8 @@ public class Die {
     @Override
     public String toString() {
         if (lastResult == 0) {
-            return "Die (not rolled yet)";
+            return "Dice (not rolled yet)";
         }
-        return "Die (last result: " + lastResult + ")";
+        return "Dice (last result: " + lastResult + ")";
     }
 }
