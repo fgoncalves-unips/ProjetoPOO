@@ -50,11 +50,17 @@ public class Player {
     /**
      * Starts a new turn for the player.
      * The player gets 5 points, the turn counter goes up and the player can buy again.
+     * The cards on the field count one more turn since their last mode change.
      */
     public void startNewTurn() {
         earnPoints(POINTS_PER_TURN);
         this.turnsPlayed++;
         this.boughtThisTurn = false;
+        for (Card card : field) {
+            if (card != null) {
+                card.setTurnsSinceModeChange(card.getTurnsSinceModeChange() + 1);
+            }
+        }
     }
 
     /**
@@ -74,14 +80,17 @@ public class Player {
      * The points are only spent if the player has enough of them.
      *
      * @param amount points to spend
-     * @return true if the player had enough points and they were spent
+     * @throws NotEnoughPointsException if the player does not have enough points
      */
-    public boolean spendPoints(int amount) {
-        if (amount < 0 || this.points < amount) {
-            return false;
+    public void spendPoints(int amount) throws NotEnoughPointsException {
+        if (amount < 0) {
+            throw new IllegalArgumentException("The amount of points cannot be negative.");
+        }
+        if (this.points < amount) {
+            throw new NotEnoughPointsException(name + " needs " + amount
+                    + " points but only has " + points + ".");
         }
         this.points -= amount;
-        return true;
     }
 
     /**
@@ -90,11 +99,19 @@ public class Player {
      *
      * @param deck       deck to buy the card from
      * @param difficulty difficulty of the match (gives the cost)
-     * @return true if the card was bought
+     * @throws InvalidActionException   if the player already bought a card this turn or the deck is empty
+     * @throws NotEnoughPointsException if the player does not have enough points to buy
      */
-    public boolean draw(Deck deck, Difficulty difficulty) {
-        // TODO: implement
-        return false;
+    public void draw(Deck deck, Difficulty difficulty) throws InvalidActionException, NotEnoughPointsException {
+        if (boughtThisTurn) {
+            throw new InvalidActionException("You can only buy one card per turn.");
+        }
+        if (deck == null || deck.size() == 0) {
+            throw new InvalidActionException("There are no more cards in the deck.");
+        }
+        spendPoints(difficulty.getBuyCost());
+        hand.add(deck.draw());
+        this.boughtThisTurn = true;
     }
 
     /**
@@ -103,20 +120,41 @@ public class Player {
      * @param handIndex position of the card in the hand
      * @param slot      slot of the field (0 to 2)
      * @param mode      mode of the card (attack or defense)
-     * @return true if the card was put in the field
+     * @throws InvalidActionException if the card or the slot do not exist, or the slot is not free
      */
-    public boolean playCardOnField(int handIndex, int slot, Mode mode) {
-        // TODO: implement
-        return false;
+    public void playCardOnField(int handIndex, int slot, Mode mode) throws InvalidActionException {
+        if (handIndex < 0 || handIndex >= hand.size()) {
+            throw new InvalidActionException("There is no card in position " + handIndex + " of the hand.");
+        }
+        if (!isValidSlot(slot)) {
+            throw new InvalidActionException("The slot " + slot + " does not exist.");
+        }
+        if (field[slot] != null) {
+            throw new InvalidActionException("The slot " + slot + " already has a card.");
+        }
+        if (mode == null) {
+            throw new InvalidActionException("You have to choose attack or defense.");
+        }
+        Card card = hand.remove(handIndex);
+        card.setMode(mode);
+        card.setTurnsSinceModeChange(0);
+        field[slot] = card;
     }
 
     /**
      * Removes the card in the given slot of the field, after it is destroyed in a battle.
      *
      * @param slot slot of the field (0 to 2)
+     * @throws InvalidActionException if the slot does not exist or is already empty
      */
-    public void destroyCardOnField(int slot) {
-        // TODO: implement
+    public void destroyCardOnField(int slot) throws InvalidActionException {
+        if (!isValidSlot(slot)) {
+            throw new InvalidActionException("The slot " + slot + " does not exist.");
+        }
+        if (field[slot] == null) {
+            throw new InvalidActionException("There is no card in slot " + slot + ".");
+        }
+        field[slot] = null;
     }
 
     /**
@@ -127,6 +165,11 @@ public class Player {
      */
     public int calculateFinalScore() {
         return Math.max(0, this.life) + this.points;
+    }
+
+    // checks if the slot number exists in the field
+    private boolean isValidSlot(int slot) {
+        return slot >= 0 && slot < FIELD_SLOTS;
     }
 
     /**

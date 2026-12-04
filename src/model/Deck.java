@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -28,23 +29,39 @@ public class Deck {
     }
 
     /**
-     * Creates the deck of the Heroes theme with its 5 hero cards.
+     * Creates the deck of the Heroes theme with its 5 hero cards, already shuffled.
      *
      * @return new deck of heroes
      */
     public static Deck createHeroDeck() {
-        // TODO: implement
-        return null;
+        List<Card> list = new ArrayList<>();
+        list.add(new HeroCard("Sir Daniel", 6, 4));
+        list.add(new HeroCard("Abdelram", 5, 5));
+        list.add(new HeroCard("Fernarwen", 7, 2));
+        list.add(new HeroCard("Peritcho", 4, 7));
+        list.add(new HeroCard("Sakalazaringoshe", 5, 3));
+
+        Deck deck = new Deck(list);
+        Collections.shuffle(deck.cards);
+        return deck;
     }
 
     /**
-     * Creates the deck of the Monsters theme with its 5 monster cards.
+     * Creates the deck of the Monsters theme with its 5 monster cards, already shuffled.
      *
      * @return new deck of monsters
      */
     public static Deck createMonsterDeck() {
-        // TODO: implement
-        return null;
+        List<Card> list = new ArrayList<>();
+        list.add(new MonsterCard("Benji The Third", 7, 3));
+        list.add(new MonsterCard("Herrawton", 6, 4));
+        list.add(new MonsterCard("Demon Lord Mint", 3, 8));
+        list.add(new MonsterCard("Diognell", 5, 3));
+        list.add(new MonsterCard("John Skelly", 4, 4));
+
+        Deck deck = new Deck(list);
+        Collections.shuffle(deck.cards);
+        return deck;
     }
 
     /**

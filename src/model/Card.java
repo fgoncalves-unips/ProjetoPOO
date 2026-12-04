@@ -34,6 +34,47 @@ public abstract class Card {
     }
 
     /**
+     * Returns the value the card uses in a battle.
+     * In attack mode it is the attack and in defense mode it is the defense.
+     *
+     * @return attack or defense, depending on the mode
+     */
+    public int currentValue() {
+        if (mode == Mode.ATTACK) {
+            return attack;
+        }
+        return defense;
+    }
+
+    /**
+     * Calculates the power of the card in a battle: current value times the dice result.
+     * Example: a card with 6 of attack in attack mode and a 4 on the dice has 24 of power.
+     *
+     * @param diceResult result of the dice (1 to 6)
+     * @return power of the card
+     */
+    public int calculatePower(int diceResult) {
+        return currentValue() * diceResult;
+    }
+
+    /**
+     * Checks if the card can change its mode (attack/defense) with the given difficulty.
+     * Easy: always. Normal: only after 2 turns since the last change. Hard: never.
+     *
+     * @param difficulty difficulty of the match
+     * @return true if the mode can be changed
+     */
+    public boolean canChangeMode(Difficulty difficulty) {
+        if (difficulty == Difficulty.EASY) {
+            return true;
+        }
+        if (difficulty == Difficulty.NORMAL) {
+            return turnsSinceModeChange >= 2;
+        }
+        return false;
+    }
+
+    /**
      * Returns the special description of the card.
      * Each type of card has its own description.
      *
