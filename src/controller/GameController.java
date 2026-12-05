@@ -15,8 +15,10 @@ import java.util.List;
 
 /**
  * Controls a match between two players.
- * Starts the game, runs the battle phase of each turn, resolves the combats,
- * applies rerolls and keeps the history of scores to know the maximum score.
+ * Keeps the state of the turn (who is playing, what was already done in the turn),
+ * resolves the combats with the dice, applies rerolls and keeps the history of
+ * scores to know the maximum score.
+ * The view (JavaFX or console) only calls the methods of this class to change the game.
  */
 public class GameController {
 
@@ -26,14 +28,36 @@ public class GameController {
     /** Points needed to roll the dice again. */
     public static final int REROLL_COST = 30;
 
+    /** Cards each player gets for free in the hand when the game starts. */
+    public static final int STARTING_HAND = 2; //i might change later
+
     private Player player1;
     private Player player2;
     private Dice dice;
     private Difficulty difficulty;
     private List<Integer> scoreHistory;
 
+    // name of the player that has the maximum score
+    private String maxScorePlayerName;
+
+    // state of the current turn
+    private Player currentPlayer;
+    private Player opponent;
+    private boolean summonedThisTurn;
+    private List<Card> attackedThisTurn;
+
+    // state of the combat that is waiting to be resolved
+    private Card combatAttacker;
+    private Card combatDefender;
+    private int attackerRoll;
+    private int defenderRoll;
+
+    // set when the game ends (also when a player gives up)
+    private Player winner;
+
     /**
      * Creates the controller of a match.
+     * If no difficulty is given, the easy difficulty is used.
      *
      * @param player1    first player (starts the game)
      * @param player2    second player
@@ -44,124 +68,284 @@ public class GameController {
             throw new IllegalArgumentException("The match needs two players.");
         }
         if (difficulty == null) {
-            
             difficulty = Difficulty.EASY;
-
-           // throw new IllegalArgumentException("You have to choose a difficulty.");
         }
         this.player1 = player1;
         this.player2 = player2;
         this.difficulty = difficulty;
         this.dice = new Dice();
         this.scoreHistory = new ArrayList<>();
+        this.maxScorePlayerName = "";
+        this.attackedThisTurn = new ArrayList<>();
+        this.currentPlayer = player1;
+        this.opponent = player2;
     }
 
     /**
      * Starts a new game.
-     * Both players go back to 100 life and 0 points, with an empty hand and field
-     * and a new shuffled deck. Then the first turn of player 1 starts.
+     * Both players go back to 100 life and 0 points, get a new shuffled deck
+     * and 2 free cards in the hand. Then the first turn of player 1 starts.
      * The score history is kept, so the maximum score stays between games.
      */
     public void startGame() {
         resetPlayer(player1);
         resetPlayer(player2);
-        player1.startNewTurn();
+        currentPlayer = player1;
+        opponent = player2;
+        winner = null;
+        clearTurnState();
+        currentPlayer.startNewTurn();
     }
 
     /**
-     * Runs the battle phase of the current player's turn and then starts the turn of the opponent.
-     * Each card of the current player in attack mode attacks once: first the card in the same slot
-     * of the opponent, or another card if that slot is empty, or the opponent directly if the
-     * opponent's field is empty.
-     * Attacks are not allowed in the first turn and, in hard mode, only in even turns.
-     * If a player loses all the life, the game ends and the final scores are saved.
+     * Buys one card from the deck of the current player.
      *
-     * @param current  player whose turn is ending
-     * @param opponent the other player
-     * @throws InvalidActionException if the players are not the ones of this match, or the game is already over
+     * @throws InvalidActionException   if the player already bought a card this turn or the deck is empty
+     * @throws NotEnoughPointsException if the player does not have enough points
      */
-    public void executeTurn(Player current, Player opponent) throws InvalidActionException {
-        if (!isPlayerOfMatch(current) || !isPlayerOfMatch(opponent) || current == opponent) {
-            throw new InvalidActionException("These players are not part of this match.");
-        }
-        if (isGameOver()) {
-            throw new InvalidActionException("The game is already over.");
-        }
+    public void buyCard() throws InvalidActionException, NotEnoughPointsException {
+        checkGameNotOver();
+        checkNoCombatPending();
+        currentPlayer.draw(currentPlayer.getDeck(), difficulty);
+    }
 
-        if (canAttack(current)) {
-            Card[] field = current.getField();
-            for (int slot = 0; slot < field.length; slot++) {
-                Card attacker = field[slot];
-                if (attacker != null && attacker.getMode() == Mode.ATTACK) {
-                    resolveCombat(attacker, chooseDefender(opponent, slot));
-                    if (isGameOver()) {
-                        saveScores();
-                        return;
-                    }
-                }
+    /**
+     * Puts a card of the hand of the current player on the field.
+     * Only one card can be summoned per turn.
+     *
+     * @param handIndex position of the card in the hand
+     * @param slot      slot of the field (0 to 2)
+     * @param mode      mode of the card (attack or defense)
+     * @throws InvalidActionException if a card was already summoned this turn or the move is not valid
+     */
+    public void summonCard(int handIndex, int slot, Mode mode) throws InvalidActionException {
+        checkGameNotOver();
+        checkNoCombatPending();
+        if (summonedThisTurn) {
+            throw new InvalidActionException("You can only summon one card per turn.");
+        }
+        currentPlayer.playCardOnField(handIndex, slot, mode);
+        summonedThisTurn = true;
+    }
+
+    /**
+     * Changes the mode (attack/defense) of a card on the field of the current player,
+     * if the difficulty allows it.
+     *
+     * @param slot slot of the field (0 to 2)
+     * @throws InvalidActionException if there is no card in the slot or the mode cannot be changed
+     */
+    public void changeMode(int slot) throws InvalidActionException {
+        checkGameNotOver();
+        checkNoCombatPending();
+        if (slot < 0 || slot >= Player.FIELD_SLOTS || currentPlayer.getField()[slot] == null) {
+            throw new InvalidActionException("There is no card in that slot.");
+        }
+        Card card = currentPlayer.getField()[slot];
+        if (!card.canChangeMode(difficulty)) {
+            throw new InvalidActionException(card.getName() + " cannot change mode now.");
+        }
+        if (card.getMode() == Mode.ATTACK) {
+            card.setMode(Mode.DEFENSE);
+        } else {
+            card.setMode(Mode.ATTACK);
+        }
+        card.setTurnsSinceModeChange(0);
+    }
+
+    /**
+     * Checks if the current player can attack in this turn.
+     * Nobody attacks in their first turn and, in hard mode, only in even turns.
+     *
+     * @return true if attacks are allowed in this turn
+     */
+    public boolean canAttack() {
+        if (isGameOver()) {
+            return false;
+        }
+        int turn = currentPlayer.getTurnsPlayed();
+        if (turn <= 1) {
+            return false;
+        }
+        if (difficulty == Difficulty.HARD) {
+            return turn % 2 == 0;
+        }
+        return true;
+    }
+
+    /**
+     * Checks if a card of the current player can still attack in this turn:
+     * it has to be in attack mode and not have attacked yet.
+     *
+     * @param card card on the field of the current player
+     * @return true if the card can attack
+     */
+    public boolean canCardAttack(Card card) {
+        return card != null
+                && card.getMode() == Mode.ATTACK
+                && findSlot(currentPlayer, card) != -1
+                && !attackedThisTurn.contains(card);
+    }
+
+    /**
+     * Checks if the current player has at least one card that can attack now.
+     *
+     * @return true if an attack can be started
+     */
+    public boolean hasCardToAttack() {
+        if (!canAttack()) {
+            return false;
+        }
+        for (Card card : currentPlayer.getField()) {
+            if (canCardAttack(card)) {
+                return true;
             }
         }
-
-        opponent.startNewTurn();
+        return false;
     }
 
     /**
-     * Resolves a combat between two cards. Each card rolls the dice and the power is
-     * the current value times the dice result.
+     * Starts a combat: checks if the attack is valid and rolls the dice of both cards.
+     * After this, the player can use a reroll and then the combat is resolved with resolveCombat.
+     *
+     * @param attacker card of the current player that attacks
+     * @param defender card of the opponent that is attacked, or null if the opponent has no cards on the field
+     * @throws InvalidActionException if the attack is not allowed
+     */
+    public void startCombat(Card attacker, Card defender) throws InvalidActionException {
+        checkGameNotOver();
+        checkNoCombatPending();
+        if (!canAttack()) {
+            throw new InvalidActionException("You cannot attack in this turn.");
+        }
+        if (!canCardAttack(attacker)) {
+            throw new InvalidActionException("This card cannot attack now.");
+        }
+        if (defender == null) {
+            if (hasCardsOnField(opponent)) {
+                throw new InvalidActionException("You have to choose a card of the opponent to attack.");
+            }
+        } else if (findSlot(opponent, defender) == -1) {
+            throw new InvalidActionException("The defending card is not on the opponent's field.");
+        }
+
+        combatAttacker = attacker;
+        combatDefender = defender;
+        attackerRoll = dice.roll();
+        if (defender != null) {
+            defenderRoll = dice.roll();
+        } else {
+            defenderRoll = 0;
+        }
+    }
+
+    /**
+     * Resolves a combat between two cards, using the dice already rolled in startCombat
+     * (if the combat was not started yet, it is started here).
      * Attacker wins: the defender is destroyed, its owner loses life equal to its value if it was
      * in attack mode, and the attacker's owner gets 20 points.
      * Defender wins: the attacker is destroyed and its owner loses life equal to its value.
      * Tie: both cards are destroyed.
      * If there is no defender, the opponent loses life equal to the attacker's power.
      *
-     * @param attacker card that attacks (must be on the field)
+     * @param attacker card that attacks
      * @param defender card that defends, or null if the opponent has no cards on the field
-     * @throws InvalidActionException if the attacker is not on the field of a player
+     * @throws InvalidActionException if the attack is not allowed
      */
     public void resolveCombat(Card attacker, Card defender) throws InvalidActionException {
-        Player attackerOwner = findOwner(attacker);
-        if (attackerOwner == null) {
-            throw new InvalidActionException("The attacking card is not on the field.");
+        if (!isCombatPending() || combatAttacker != attacker || combatDefender != defender) {
+            startCombat(attacker, defender);
         }
-        Player defenderOwner = getOpponent(attackerOwner);
 
-        int attackPower = attacker.calculatePower(dice.roll());
+        int attackPower = getAttackerPower();
 
         if (defender == null) {
-            loseLife(defenderOwner, attackPower);
-            return;
-        }
-        if (findOwner(defender) != defenderOwner) {
-            throw new InvalidActionException("The defending card is not on the opponent's field.");
-        }
-
-        int defensePower = defender.calculatePower(dice.roll());
-
-        if (attackPower > defensePower) {
-            defenderOwner.destroyCardOnField(findSlot(defenderOwner, defender));
-            if (defender.getMode() == Mode.ATTACK) {
-                loseLife(defenderOwner, defender.currentValue());
-            }
-            attackerOwner.earnPoints(POINTS_PER_VICTORY);
-        } else if (defensePower > attackPower) {
-            attackerOwner.destroyCardOnField(findSlot(attackerOwner, attacker));
-            loseLife(attackerOwner, attacker.currentValue());
+            loseLife(opponent, attackPower);
         } else {
-            defenderOwner.destroyCardOnField(findSlot(defenderOwner, defender));
-            attackerOwner.destroyCardOnField(findSlot(attackerOwner, attacker));
+            int defensePower = getDefenderPower();
+            if (attackPower > defensePower) {
+                opponent.destroyCardOnField(findSlot(opponent, defender));
+                if (defender.getMode() == Mode.ATTACK) {
+                    loseLife(opponent, defender.currentValue());
+                }
+                currentPlayer.earnPoints(POINTS_PER_VICTORY);
+            } else if (defensePower > attackPower) {
+                currentPlayer.destroyCardOnField(findSlot(currentPlayer, attacker));
+                loseLife(currentPlayer, attacker.currentValue());
+            } else {
+                opponent.destroyCardOnField(findSlot(opponent, defender));
+                currentPlayer.destroyCardOnField(findSlot(currentPlayer, attacker));
+            }
+        }
+
+        attackedThisTurn.add(attacker);
+        combatAttacker = null;
+        combatDefender = null;
+
+        if (opponent.getLife() <= 0) {
+            endGame(currentPlayer);
+        } else if (currentPlayer.getLife() <= 0) {
+            endGame(opponent);
         }
     }
 
     /**
-     * Lets a player roll the dice again, paying 30 points.
+     * Lets the attacking player roll the dice again, paying 30 points.
+     * It can only be used after the dice of a combat were rolled and before it is resolved.
      *
-     * @param player player that wants the reroll
+     * @param player player that wants the reroll (must be the attacking player)
      * @return new result of the dice (1 to 6)
      * @throws NotEnoughPointsException if the player has less than 30 points
+     * @throws InvalidActionException   if there is no combat waiting or it is not the player's turn
      */
-    public int applyReroll(Player player) throws NotEnoughPointsException {
+    public int applyReroll(Player player) throws NotEnoughPointsException, InvalidActionException {
+        if (!isCombatPending()) {
+            throw new InvalidActionException("You can only reroll after the dice are rolled.");
+        }
+        if (player != currentPlayer) {
+            throw new InvalidActionException("Only the attacking player can reroll.");
+        }
         player.spendPoints(REROLL_COST);
-        return dice.roll();
+        attackerRoll = dice.roll();
+        return attackerRoll;
+    }
+
+    /**
+     * Ends the turn of the current player and starts the turn of the opponent.
+     *
+     * @param current  player whose turn is ending
+     * @param opponent the other player
+     * @throws InvalidActionException if it is not the turn of that player, a combat is waiting
+     *                                or the game is already over
+     */
+    public void executeTurn(Player current, Player opponent) throws InvalidActionException {
+        checkGameNotOver();
+        checkNoCombatPending();
+        if (current != this.currentPlayer || opponent != this.opponent) {
+            throw new InvalidActionException("It is not the turn of " + current.getName() + ".");
+        }
+        this.currentPlayer = opponent;
+        this.opponent = current;
+        clearTurnState();
+        this.currentPlayer.startNewTurn();
+    }
+
+    /**
+     * The player gives up the game and the other player wins.
+     *
+     * @param player player that gives up
+     */
+    public void giveUp(Player player) {
+        if (isGameOver()) {
+            return;
+        }
+        combatAttacker = null;
+        combatDefender = null;
+        if (player == player1) {
+            endGame(player2);
+        } else {
+            endGame(player1);
+        }
     }
 
     /**
@@ -180,63 +364,91 @@ public class GameController {
     }
 
     /**
-     * @return true if one of the players has no life left
+     * @return name of the player that got the maximum score, or an empty text if there is none
+     */
+    public String getMaxScorePlayerName() {
+        return maxScorePlayerName;
+    }
+
+    /**
+     * @return true if the game is over (a player has no life left or gave up)
      */
     public boolean isGameOver() {
-        return player1.getLife() <= 0 || player2.getLife() <= 0;
+        return winner != null;
     }
 
     /**
      * @return the player that won the game, or null if the game is not over
      */
     public Player getWinner() {
-        if (player2.getLife() <= 0) {
-            return player1;
-        }
-        if (player1.getLife() <= 0) {
-            return player2;
-        }
-        return null;
+        return winner;
     }
 
-    // checks if the player can attack in this turn, depending on the difficulty
-    private boolean canAttack(Player player) {
-        int turn = player.getTurnsPlayed();
-        if (turn <= 1) {
-            return false;
-        }
-        if (difficulty == Difficulty.HARD) {
-            return turn % 2 == 0;
-        }
-        return true;
+    /**
+     * @return true if the dice of a combat were rolled and the combat was not resolved yet
+     */
+    public boolean isCombatPending() {
+        return combatAttacker != null;
     }
 
-    // card in the same slot, or the first card of the field, or null if the field is empty
-    private Card chooseDefender(Player opponent, int slot) {
-        Card[] field = opponent.getField();
-        if (field[slot] != null) {
-            return field[slot];
+    /**
+     * @return power of the attacker in the current combat (value times dice)
+     */
+    public int getAttackerPower() {
+        if (combatAttacker == null) {
+            return 0;
         }
-        for (Card card : field) {
+        return combatAttacker.calculatePower(attackerRoll);
+    }
+
+    /**
+     * @return power of the defender in the current combat, or 0 if it is a direct attack
+     */
+    public int getDefenderPower() {
+        if (combatDefender == null) {
+            return 0;
+        }
+        return combatDefender.calculatePower(defenderRoll);
+    }
+
+    // the winner's final score goes to the history
+    private void endGame(Player winner) {
+        this.winner = winner;
+        int score = winner.calculateFinalScore();
+        if (scoreHistory.isEmpty() || score > getMaxScore()) {
+            maxScorePlayerName = winner.getName();
+        }
+        scoreHistory.add(score);
+    }
+
+    private void checkGameNotOver() throws InvalidActionException {
+        if (isGameOver()) {
+            throw new InvalidActionException("The game is already over.");
+        }
+    }
+
+    private void checkNoCombatPending() throws InvalidActionException {
+        if (isCombatPending()) {
+            throw new InvalidActionException("Finish the combat first.");
+        }
+    }
+
+    private void clearTurnState() {
+        summonedThisTurn = false;
+        attackedThisTurn.clear();
+        combatAttacker = null;
+        combatDefender = null;
+        attackerRoll = 0;
+        defenderRoll = 0;
+    }
+
+    private boolean hasCardsOnField(Player player) {
+        for (Card card : player.getField()) {
             if (card != null) {
-                return card;
+                return true;
             }
         }
-        return null;
-    }
-
-    // finds the player that has the card on the field
-    private Player findOwner(Card card) {
-        if (card == null) {
-            return null;
-        }
-        if (findSlot(player1, card) != -1) {
-            return player1;
-        }
-        if (findSlot(player2, card) != -1) {
-            return player2;
-        }
-        return null;
+        return false;
     }
 
     // position of the card on the player's field, or -1 if it is not there
@@ -250,25 +462,9 @@ public class GameController {
         return -1;
     }
 
-    private Player getOpponent(Player player) {
-        if (player == player1) {
-            return player2;
-        }
-        return player1;
-    }
-
-    private boolean isPlayerOfMatch(Player player) {
-        return player == player1 || player == player2;
-    }
-
     // life never goes below 0
     private void loseLife(Player player, int amount) {
         player.setLife(Math.max(0, player.getLife() - amount));
-    }
-
-    private void saveScores() {
-        scoreHistory.add(player1.calculateFinalScore());
-        scoreHistory.add(player2.calculateFinalScore());
     }
 
     private void resetPlayer(Player player) {
@@ -283,6 +479,61 @@ public class GameController {
         } else {
             player.setDeck(Deck.createMonsterDeck());
         }
+        for (int i = 0; i < STARTING_HAND; i++) {
+            Card card = player.getDeck().draw();
+            if (card != null) {
+                player.getHand().add(card);
+            }
+        }
+    }
+
+    /**
+     * @return player whose turn it is
+     */
+    public Player getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+    /**
+     * @return player that is waiting for the next turn
+     */
+    public Player getOpponent() {
+        return opponent;
+    }
+
+    /**
+     * @return true if the current player already summoned a card this turn
+     */
+    public boolean isSummonedThisTurn() {
+        return summonedThisTurn;
+    }
+
+    /**
+     * @return card that attacks in the current combat, or null if there is no combat
+     */
+    public Card getCombatAttacker() {
+        return combatAttacker;
+    }
+
+    /**
+     * @return card that defends in the current combat, or null (no combat or direct attack)
+     */
+    public Card getCombatDefender() {
+        return combatDefender;
+    }
+
+    /**
+     * @return dice result of the attacker in the current combat
+     */
+    public int getAttackerRoll() {
+        return attackerRoll;
+    }
+
+    /**
+     * @return dice result of the defender in the current combat
+     */
+    public int getDefenderRoll() {
+        return defenderRoll;
     }
 
     /**
@@ -311,6 +562,17 @@ public class GameController {
      */
     public Difficulty getDifficulty() {
         return difficulty;
+    }
+
+    /**
+     * Changes the difficulty. Used before starting a new game.
+     *
+     * @param difficulty new difficulty
+     */
+    public void setDifficulty(Difficulty difficulty) {
+        if (difficulty != null) {
+            this.difficulty = difficulty;
+        }
     }
 
     /**

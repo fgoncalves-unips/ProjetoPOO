@@ -13,6 +13,7 @@
 # Idea files
 *.idea
 *.out
+out/
 
 # Package Files #
 *.jar
