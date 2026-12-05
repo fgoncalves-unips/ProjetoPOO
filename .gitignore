@@ -13,7 +13,6 @@
 # Idea files
 *.idea
 *.out
-out/
 
 # Package Files #
 *.jar
@@ -29,3 +28,4 @@ hs_err_pid*
 replay_pid*
 
 /out
+/target
