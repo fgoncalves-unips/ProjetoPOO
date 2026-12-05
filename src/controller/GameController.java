@@ -44,10 +44,8 @@ public class GameController {
             throw new IllegalArgumentException("The match needs two players.");
         }
         if (difficulty == null) {
-            
-            difficulty = Difficulty.EASY;
-
-           // throw new IllegalArgumentException("You have to choose a difficulty.");
+    
+           throw new IllegalArgumentException("You have to choose a difficulty.");
         }
         this.player1 = player1;
         this.player2 = player2;
