@@ -157,8 +157,10 @@ public class GameController {
      * @throws NotEnoughPointsException if the player has less than 30 points
      */
     public int applyReroll(Player player) throws NotEnoughPointsException {
-        player.spendPoints(REROLL_COST);
-        return dice.roll();
+        // TODO: implement
+        // idea: spend REROLL_COST com o player.spendPoints (it already throws the exception)
+        // depois da roll do dice again, ainda precisas decidir se a view pergunta antes ou depois do combate
+        return 0;
     }
 
     /**
@@ -167,32 +169,26 @@ public class GameController {
      * @return maximum score, or 0 if no game has ended yet
      */
     public int getMaxScore() {
-        int max = 0;
-        for (int score : scoreHistory) {
-            if (score > max) {
-                max = score;
-            }
-        }
-        return max;
+        // TODO: implement
+        // go through scoreHistory and return the highest value (0 if the list is empty)
+        return 0;
     }
 
     /**
      * @return true if one of the players has no life left
      */
     public boolean isGameOver() {
-        return player1.getLife() <= 0 || player2.getLife() <= 0;
+        // TODO: implement
+        // the game ends when one of the players has no life left
+        return false;
     }
 
     /**
      * @return the player that won the game, or null if the game is not over
      */
     public Player getWinner() {
-        if (player2.getLife() <= 0) {
-            return player1;
-        }
-        if (player1.getLife() <= 0) {
-            return player2;
-        }
+        // TODO: implement
+        // the winner is the player that still has life when the game is over
         return null;
     }
 
@@ -263,9 +259,11 @@ public class GameController {
         player.setLife(Math.max(0, player.getLife() - amount));
     }
 
+    // adds the final scores of the game to the history
     private void saveScores() {
-        scoreHistory.add(player1.calculateFinalScore());
-        scoreHistory.add(player2.calculateFinalScore());
+        // TODO: implement
+        // option 1: save the score of both players (calculateFinalScore)
+        // option 2: save only the score of the winner
     }
 
     private void resetPlayer(Player player) {
@@ -317,4 +315,3 @@ public class GameController {
         return scoreHistory;
     }
 }
- 
