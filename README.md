@@ -124,10 +124,3 @@ A `view` só mostra o jogo e envia as ações do jogador ao `GameController`, qu
     * `1` comprar carta · `2` jogar carta no campo · `3` mudar o modo de uma carta · `4` reroll · `0` terminar o turno e combater.
 4. No fim de cada partida aparecem o vencedor, as pontuações e a pontuação máxima.
 
-### Versão gráfica (JavaFX)
-
-1. Descarregar o **JavaFX SDK 21** (https://gluonhq.com/products/javafx/) e descompactá-lo fora da pasta do projeto.
-2. No IntelliJ, adicionar a pasta `lib` do SDK como biblioteca (*File > Project Structure > Libraries > + > Java*).
-3. Em *Run > Edit Configurations*, na configuração da `Main`, acrescentar às *VM options*:
-   `--module-path "<caminho-do-sdk>/lib" --add-modules javafx.controls`
-4. Executar a classe `Main`.
