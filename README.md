@@ -117,7 +117,10 @@ ProjetoPOO/
     │       └── UIComponents.java     (cartas, dado e animações)
     └── resources/
         ├── final-roll-battle.css     (estilos da interface)
+        ├── fonts/                    (letra Cinzel, livre, licença OFL em Cinzel-OFL.txt)
         └── images/
+            ├── backgrounds/          (fundos: menu, masmorra e mesa do tabuleiro)
+            ├── ui/                   (molduras de pedra e metal dos botões e painéis)
             └── cards/
                 ├── heroes/
                 └── monsters/

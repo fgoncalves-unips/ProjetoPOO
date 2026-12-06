@@ -3,6 +3,7 @@ package view;
 import controller.GameController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
@@ -52,6 +53,7 @@ public class BoardView extends StackPane {
         this.controller = navigator.getController();
         this.message = "Início do turno - +5 pontos - 1 compra e 1 invocação por turno";
 
+        getStyleClass().add("board-background");
         mainLayout = new BorderPane();
         mainLayout.setPadding(new Insets(12, 24, 14, 24));
         modalLayer = new StackPane();
@@ -81,8 +83,7 @@ public class BoardView extends StackPane {
         }
 
         Label lblTurn = new Label("Turno " + turnNumber());
-        lblTurn.setStyle("-fx-font-family: 'Georgia', serif; -fx-font-size: 18px; "
-                + "-fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblTurn.getStyleClass().add("turn-title");
         Label lblTurnInfo = new Label(UIComponents.difficultyName(controller.getDifficulty()).toUpperCase()
                 + " - " + current.getName().toUpperCase());
         lblTurnInfo.getStyleClass().add("caps-subtitle");
@@ -119,7 +120,8 @@ public class BoardView extends StackPane {
         lblName.getStyleClass().add("hud-player-name");
 
         Label lblDeck = new Label(player.getDeckTheme() == Theme.HEROES ? "DECK HERÓIS" : "DECK MONSTROS");
-        lblDeck.getStyleClass().add("badge-deck");
+        lblDeck.getStyleClass().addAll("badge-deck",
+                player.getDeckTheme() == Theme.HEROES ? "badge-hero" : "badge-monster");
 
         Label lblLife = new Label(String.valueOf(Math.max(0, player.getLife())));
         lblLife.getStyleClass().add("hud-life-value");
@@ -130,6 +132,10 @@ public class BoardView extends StackPane {
 
         ProgressBar lifeBar = new ProgressBar(Math.max(0, player.getLife()) / (double) Player.STARTING_LIFE);
         lifeBar.getStyleClass().add("life-bar");
+        // the bar turns red when the player has 30% of the life or less
+        if (player.getLife() <= Player.STARTING_LIFE * 0.3) {
+            lifeBar.getStyleClass().add("life-bar-low");
+        }
 
         Label lblPoints = new Label("PONTOS  " + player.getPoints());
         lblPoints.getStyleClass().add("hud-points");
@@ -139,13 +145,21 @@ public class BoardView extends StackPane {
         lblScore.getStyleClass().add("hud-points");
 
         VBox hud = new VBox(4, lblName, lblDeck, lifeBox, lifeBar, lblPoints, lblScore);
-        hud.setMinWidth(145);
-        hud.setMaxWidth(145);
+        hud.setMinWidth(170);
+        hud.setMaxWidth(170);
         hud.setAlignment(Pos.CENTER_LEFT);
+        hud.getStyleClass().add("hud-panel");
+        if (isCurrent) {
+            // the player who is playing has a highlighted panel
+            Label lblTurnBadge = new Label("A JOGAR");
+            lblTurnBadge.getStyleClass().add("hud-turn-badge");
+            hud.getChildren().add(0, lblTurnBadge);
+            hud.getStyleClass().add("hud-current");
+        }
 
         if (isCurrent && player.getPoints() >= GameController.REROLL_COST) {
             Label lblReroll = new Label("Reroll disponível (" + GameController.REROLL_COST + ")");
-            lblReroll.setStyle("-fx-font-size: 9px; -fx-text-fill: #8da1b2;");
+            lblReroll.getStyleClass().add("hud-hint");
             hud.getChildren().add(lblReroll);
         }
         return hud;
@@ -316,7 +330,7 @@ public class BoardView extends StackPane {
         StackPane diceView = UIComponents.createDice(roll, 30);
         UIComponents.animateDiceRoll(diceView);
         Label lblPower = new Label(card.currentValue() + " × " + roll + " = " + power);
-        lblPower.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblPower.getStyleClass().add("dice-power");
 
         HBox block = new HBox(10, diceView, names, lblPower);
         block.setAlignment(Pos.CENTER);
@@ -428,8 +442,12 @@ public class BoardView extends StackPane {
         btnHelp.getStyleClass().add("btn-secondary");
         btnHelp.setOnAction(e -> showHelp());
 
-        HBox bar = new HBox(10, btnBuy, btnReroll, btnAction, btnEndTurn, btnHelp, btnGiveUp);
+        HBox bar = new HBox(8, btnBuy, btnReroll, btnAction, btnEndTurn, btnHelp, btnGiveUp);
         bar.setAlignment(Pos.CENTER);
+        // smaller text, so the six buttons fit in the window
+        for (Node button : bar.getChildren()) {
+            button.getStyleClass().add("btn-compact");
+        }
         return bar;
     }
 
@@ -608,7 +626,7 @@ public class BoardView extends StackPane {
         btnContinue.setOnAction(e -> modalLayer.setVisible(false));
 
         VBox overlay = new VBox(14, topCards, lblInfo, lblName, lblWarning, pills, btnContinue);
-        overlay.getStyleClass().add("overlay-background");
+        overlay.getStyleClass().add("pass-overlay");
         overlay.setAlignment(Pos.CENTER);
         modalLayer.getChildren().setAll(overlay);
         modalLayer.setVisible(true);
@@ -637,7 +655,7 @@ public class BoardView extends StackPane {
 
         StackPane overlay = new StackPane(box);
         overlay.setMinHeight(0);
-        overlay.setStyle("-fx-background-color: #131c29;");
+        overlay.getStyleClass().add("help-overlay");
         modalLayer.getChildren().setAll(overlay);
         modalLayer.setVisible(true);
     }
@@ -661,7 +679,7 @@ public class BoardView extends StackPane {
         btnStay.setOnAction(e -> modalLayer.setVisible(false));
 
         Button btnGiveUp = new Button("DESISTIR");
-        btnGiveUp.getStyleClass().add("btn-primary");
+        btnGiveUp.getStyleClass().add("btn-danger");
         btnGiveUp.setOnAction(e -> {
             int oldMaxScore = controller.getMaxScore();
             controller.giveUp(current);

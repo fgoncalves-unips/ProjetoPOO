@@ -42,7 +42,7 @@ public class DifficultiesView extends BorderPane {
         lblHint.getStyleClass().add("secondary-text");
         Label lblPlayers = new Label(describePlayer(controller.getPlayer1()) + "   VS   "
                 + describePlayer(controller.getPlayer2()));
-        lblPlayers.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblPlayers.getStyleClass().add("strong-text");
 
         VBox top = new VBox(6, lblStep, title, lblHint, lblPlayers);
         top.setAlignment(Pos.CENTER);
@@ -145,7 +145,7 @@ public class DifficultiesView extends BorderPane {
         lblLabel.getStyleClass().add("caps-subtitle");
         lblLabel.setStyle("-fx-font-size: 10px;");
         Label lblValue = new Label(value);
-        lblValue.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblValue.getStyleClass().add("rule-value");
         lblValue.setWrapText(true);
         return new VBox(4, lblLabel, lblValue);
     }

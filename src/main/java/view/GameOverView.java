@@ -99,8 +99,7 @@ public class GameOverView extends StackPane {
         Label lblLabel = new Label(label);
         lblLabel.getStyleClass().add("secondary-text");
         Label lblValue = new Label(value);
-        lblValue.setStyle("-fx-font-weight: bold; -fx-text-fill: #e3f0ea; -fx-font-size: "
-                + (highlight ? "26px;" : "15px;"));
+        lblValue.getStyleClass().add(highlight ? "score-value-big" : "score-value");
         BorderPane row = new BorderPane();
         row.setLeft(lblLabel);
         row.setRight(lblValue);

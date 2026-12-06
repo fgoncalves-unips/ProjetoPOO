@@ -51,12 +51,12 @@ public class DuelSetupView extends BorderPane {
 
         Button btnHelp = new Button("COMO JOGAR");
         btnHelp.getStyleClass().add("btn-secondary");
-        btnHelp.setStyle("-fx-padding: 8px 18px; -fx-font-size: 11px;");
+        btnHelp.getStyleClass().add("btn-small");
         btnHelp.setOnAction(e -> navigator.goToHowToPlay(false));
 
         Button btnMenu = new Button("MENU");
         btnMenu.getStyleClass().add("btn-secondary");
-        btnMenu.setStyle("-fx-padding: 8px 18px; -fx-font-size: 11px;");
+        btnMenu.getStyleClass().add("btn-small");
         btnMenu.setOnAction(e -> navigator.goToMainMenu());
 
         VBox centerTitle = new VBox(5, header, subtitle);
@@ -77,8 +77,7 @@ public class DuelSetupView extends BorderPane {
         showDecks();
 
         Label lblVs = new Label("VS");
-        lblVs.setStyle("-fx-font-family: 'Georgia', serif; -fx-font-size: 16px; "
-                + "-fx-font-weight: bold; -fx-text-fill: #647c90;");
+        lblVs.getStyleClass().add("vs-label");
 
         HBox playersRow = new HBox(26,
                 createPlayerPanel("JOGADOR 1", txtName1, decksRow1),
@@ -90,7 +89,7 @@ public class DuelSetupView extends BorderPane {
         Label lblRecordTitle = new Label("PONTUAÇÃO MÁXIMA");
         lblRecordTitle.getStyleClass().add("caps-subtitle");
         Label lblRecordValue = new Label(String.valueOf(controller.getMaxScore()));
-        lblRecordValue.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblRecordValue.getStyleClass().add("big-number");
 
         String recordOwner;
         if (controller.getScoreHistory().isEmpty()) {
@@ -118,7 +117,7 @@ public class DuelSetupView extends BorderPane {
 
         // only shown when the names are not valid
         Label lblError = new Label();
-        lblError.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #f08a8a;");
+        lblError.getStyleClass().add("error-text");
         lblError.setVisible(false);
         lblError.setManaged(false);
 
@@ -196,8 +195,7 @@ public class DuelSetupView extends BorderPane {
         art.setClip(clip);
 
         Label lblTheme = new Label(label);
-        lblTheme.setStyle("-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea; "
-                + "-fx-background-color: rgba(19, 28, 41, 0.78); -fx-padding: 3 8; -fx-background-radius: 999;");
+        lblTheme.getStyleClass().add("deck-option-label");
         StackPane.setAlignment(lblTheme, Pos.BOTTOM_CENTER);
         StackPane.setMargin(lblTheme, new Insets(0, 0, 8, 0));
 

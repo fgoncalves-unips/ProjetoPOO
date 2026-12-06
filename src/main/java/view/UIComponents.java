@@ -214,9 +214,13 @@ public final class UIComponents {
         pattern.setClip(new Rectangle(width - 4, height - 4));
         for (double i = -height; i < width + height; i += 10) {
             Line line = new Line(i, 0, i + height, height);
-            line.setStroke(Color.rgb(122, 167, 199, 0.14));
-            line.setStrokeWidth(4);
-            pattern.getChildren().add(line);
+            line.setStroke(Color.rgb(212, 169, 79, 0.10));
+            line.setStrokeWidth(3);
+            // a second line crosses the first one, to make a diamond pattern
+            Line cross = new Line(i + height, 0, i, height);
+            cross.setStroke(Color.rgb(212, 169, 79, 0.10));
+            cross.setStrokeWidth(3);
+            pattern.getChildren().addAll(line, cross);
         }
         back.getChildren().add(pattern);
         return back;
@@ -243,7 +247,7 @@ public final class UIComponents {
 
         StackPane top = createCardBack(64, 88);
         Label lblCount = new Label(String.valueOf(cardsLeft));
-        lblCount.setStyle("-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblCount.getStyleClass().add("deck-count");
         top.getChildren().add(lblCount);
         pile.getChildren().add(top);
         return pile;
@@ -271,6 +275,12 @@ public final class UIComponents {
 
         StackPane cardBox = new StackPane();
         cardBox.getStyleClass().add("card-container");
+        // the colour of the frame shows the theme of the card
+        if (card.getTheme() == Theme.HEROES) {
+            cardBox.getStyleClass().add("card-hero");
+        } else {
+            cardBox.getStyleClass().add("card-monster");
+        }
         cardBox.setMinSize(width, height);
         cardBox.setMaxSize(width, height);
 
@@ -313,6 +323,9 @@ public final class UIComponents {
         if (attacker || target) {
             Label badge = new Label(attacker ? "ATACANTE" : "ALVO");
             badge.getStyleClass().add("card-state-badge");
+            if (target) {
+                badge.getStyleClass().add("card-state-badge-target");
+            }
             StackPane.setAlignment(badge, Pos.TOP_CENTER);
             StackPane.setMargin(badge, new Insets(-4, 0, 0, 0));
             wrapper.getChildren().add(badge);
@@ -353,12 +366,10 @@ public final class UIComponents {
         box.getStyleClass().add(active ? "stat-box-active" : "stat-box-inactive");
 
         Label lblTitle = new Label(title);
-        lblTitle.setStyle("-fx-font-size: 7px; -fx-font-weight: bold; -fx-text-fill: "
-                + (active ? "#475569" : "#8da1b2") + ";");
+        lblTitle.getStyleClass().add("stat-title");
 
         Label lblValue = new Label(String.valueOf(value));
-        lblValue.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: "
-                + (active ? "#131c29" : "#e3f0ea") + ";");
+        lblValue.getStyleClass().add("stat-value");
 
         box.getChildren().addAll(lblTitle, lblValue);
         return box;
@@ -389,16 +400,15 @@ public final class UIComponents {
         }
 
         if (card.getTheme() == Theme.HEROES) {
-            pane.setStyle("-fx-background-color: linear-gradient(to bottom, #2a4365, #1a293d 65%, #111926);");
+            pane.setStyle("-fx-background-color: linear-gradient(to bottom, #34557c, #1c2a3a 65%, #0f0c0a);");
         } else {
-            pane.setStyle("-fx-background-color: linear-gradient(to bottom, #4a202a, #241926 65%, #111926);");
+            pane.setStyle("-fx-background-color: linear-gradient(to bottom, #7a2419, #2a1410 65%, #0f0c0a);");
         }
 
         Label lblName = new Label(card.getName().toUpperCase());
         lblName.setWrapText(true);
         lblName.setAlignment(Pos.CENTER);
-        lblName.setStyle("-fx-font-size: 9px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea; "
-                + "-fx-background-color: rgba(19, 28, 41, 0.65); -fx-padding: 3 6; -fx-background-radius: 6;");
+        lblName.getStyleClass().add("card-art-name");
         StackPane.setAlignment(lblName, Pos.TOP_CENTER);
         StackPane.setMargin(lblName, new Insets(8, 4, 0, 4));
         pane.getChildren().add(lblName);

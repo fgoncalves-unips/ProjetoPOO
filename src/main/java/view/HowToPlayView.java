@@ -136,7 +136,7 @@ public class HowToPlayView extends BorderPane {
         lblTitle.setStyle("-fx-font-size: 19px;");
 
         Label lblIntro = new Label(intro);
-        lblIntro.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblIntro.getStyleClass().add("rule-intro");
         lblIntro.setWrapText(true);
 
         VBox list = new VBox(5);

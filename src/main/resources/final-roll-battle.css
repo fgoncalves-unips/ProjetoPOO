@@ -1,216 +1,337 @@
+/*
+ * Final Roll: Battle - dark fantasy style
+ *
+ * Frames of stone and metal: the buttons and the panels use images (9-slice)
+ * from images/ui, so the corners and the rivets are never stretched.
+ * The backgrounds are in images/backgrounds.
+ *
+ * Palette
+ *   stone        #22262c / #3a4049
+ *   steel        #b0b6bf / #60666f / #282b31
+ *   gold         #e9c77b (text) / #c4963d (details)
+ *   parchment    #efe3c8 (text) / #c2b498 (secondary text) / #c9ad6e (captions)
+ *   heroes       #6fa3d8 (blue)
+ *   monsters     #d0533f (red)
+ *   life         #6aa152 (green) / #c4402c (low life)
+ */
+
 .root {
-    -fx-base: #131c29;
-    -fx-background: #131c29;
-    -fx-background-color: #131c29;
-    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
-    -fx-text-fill: #e3f0ea;
+    -fx-base: #22262c;
+    -fx-background: #0c0b0a;
+    -fx-background-color: #0c0b0a;
+    -fx-background-image: url("images/backgrounds/dungeon.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+    -fx-font-family: "Segoe UI";
+    -fx-text-fill: #efe3c8;
+    -fx-accent: #c4963d;
+    -fx-focus-color: #c4963d;
+    -fx-faint-focus-color: transparent;
 }
 
-/* ---------- textos ---------- */
+/* ---------- text ---------- */
 
 .main-title {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
+    -fx-font-family: "Palatino Linotype";
     -fx-font-size: 46px;
     -fx-font-weight: bold;
-    -fx-text-fill: #e3f0ea;
+    -fx-text-fill: linear-gradient(to bottom, #fff0c4 0%, #ebc56d 50%, #a8792f 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 14, 0.45, 0, 3);
 }
 
 .section-title {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
-    -fx-font-size: 36px;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 34px;
     -fx-font-weight: bold;
-    -fx-text-fill: #e3f0ea;
+    -fx-text-fill: linear-gradient(to bottom, #fbe7b0 0%, #e2b960 60%, #b0823a 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 12, 0.45, 0, 2);
 }
 
 .card-title {
-    -fx-font-family: "Georgia", "Times New Roman", serif;
-    -fx-font-size: 24px;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
-    -fx-text-fill: #e3f0ea;
+    -fx-text-fill: #e9c77b;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 4, 0.3, 0, 1);
 }
 
 .caps-subtitle {
+    -fx-font-family: "Palatino Linotype";
     -fx-font-size: 11px;
     -fx-font-weight: bold;
-    -fx-text-fill: #647c90;
+    -fx-text-fill: #c9ad6e;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 4, 0.5, 0, 1);
 }
 
 .secondary-text {
     -fx-font-size: 13px;
-    -fx-text-fill: #8da1b2;
+    -fx-text-fill: #c2b498;
 }
 
-/* ---------- botoes ---------- */
+.strong-text {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #efe3c8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 4, 0.5, 0, 1);
+}
 
-.btn-primary {
-    -fx-background-color: #e3f0ea;
-    -fx-text-fill: #131c29;
+.error-text {
     -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-background-radius: 999px;
-    -fx-padding: 13px 32px;
-    -fx-cursor: hand;
+    -fx-text-fill: #f08a74;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 4, 0.5, 0, 1);
 }
 
-.btn-primary:hover {
-    -fx-background-color: #ffffff;
+.vs-label {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9c77b;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 10, 0.5, 0, 2);
+}
+
+.big-number {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9c77b;
+}
+
+/* ---------- buttons (stone with a metal frame) ---------- */
+
+.btn-primary, .btn-secondary, .btn-danger {
+    -fx-background-color: transparent;
+    -fx-border-image-slice: 10 30 10 30 fill;
+    -fx-border-image-width: 10 30 10 30;
+    -fx-border-image-repeat: stretch;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9c77b;
+    -fx-padding: 0 10 0 10;
+    -fx-min-height: 50px;
+    -fx-pref-height: 50px;
+    -fx-max-height: 50px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 10, 0.2, 0, 3);
+}
+
+.btn-primary .text, .btn-secondary .text, .btn-danger .text {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 3, 0.6, 0, 1);
 }
 
 .btn-secondary {
-    -fx-background-color: rgba(23, 34, 49, 0.90);
-    -fx-text-fill: #e3f0ea;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-    -fx-border-color: #364b63;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 999px;
-    -fx-background-radius: 999px;
-    -fx-padding: 12px 28px;
-    -fx-cursor: hand;
+    -fx-border-image-source: url("images/ui/button.png");
 }
 
 .btn-secondary:hover {
-    -fx-background-color: #1e2d42;
-    -fx-border-color: #7aa7c7;
+    -fx-border-image-source: url("images/ui/button_hover.png");
+    -fx-text-fill: #fbe2a4;
+}
+
+.btn-primary {
+    -fx-border-image-source: url("images/ui/button_gold.png");
+    -fx-text-fill: #f6dc96;
+    -fx-effect: dropshadow(gaussian, rgba(212, 169, 79, 0.40), 14, 0.1, 0, 0);
+}
+
+.btn-primary:hover {
+    -fx-border-image-source: url("images/ui/button_gold_hover.png");
+    -fx-text-fill: #fff0c4;
+    -fx-effect: dropshadow(gaussian, rgba(230, 190, 100, 0.65), 18, 0.15, 0, 0);
 }
 
 .btn-danger {
-    -fx-background-color: rgba(45, 22, 28, 0.85);
-    -fx-text-fill: #f87171;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-border-color: #7f1d1d;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 999px;
-    -fx-background-radius: 999px;
-    -fx-padding: 11px 22px;
-    -fx-cursor: hand;
+    -fx-border-image-source: url("images/ui/button_danger.png");
+    -fx-text-fill: #f4b6a4;
+}
+
+.btn-danger:hover {
+    -fx-text-fill: #ffd6ca;
+    -fx-effect: dropshadow(gaussian, rgba(208, 83, 63, 0.55), 16, 0.1, 0, 0);
+}
+
+.btn-primary:pressed, .btn-secondary:pressed, .btn-danger:pressed {
+    -fx-translate-y: 1px;
+}
+
+.btn-small {
+    -fx-font-size: 12px;
+}
+
+/* smaller buttons of the board, with their own images so the rivets keep their shape */
+.btn-compact {
+    -fx-border-image-slice: 9 22 9 22 fill;
+    -fx-border-image-width: 9 22 9 22;
+    -fx-font-size: 12px;
+    -fx-padding: 0 1 0 1;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-max-height: 44px;
+}
+
+.btn-secondary.btn-compact {
+    -fx-border-image-source: url("images/ui/button_small.png");
+}
+
+.btn-secondary.btn-compact:hover {
+    -fx-border-image-source: url("images/ui/button_small_hover.png");
+}
+
+.btn-primary.btn-compact {
+    -fx-border-image-source: url("images/ui/button_small_gold.png");
+}
+
+.btn-primary.btn-compact:hover {
+    -fx-border-image-source: url("images/ui/button_small_gold_hover.png");
+}
+
+.btn-danger.btn-compact {
+    -fx-border-image-source: url("images/ui/button_small_danger.png");
 }
 
 .button:disabled {
-    -fx-opacity: 0.38;
+    -fx-opacity: 0.45;
 }
 
-/* ---------- campos e paineis ---------- */
+/* ---------- inputs and panels ---------- */
 
 .text-input {
-    -fx-background-color: #131c29;
-    -fx-text-fill: #e3f0ea;
-    -fx-font-family: "Georgia", serif;
+    -fx-background-color: #6a7079, #0e1013, linear-gradient(to bottom, #1a1d22, #23272d);
+    -fx-background-insets: 0, 1.5, 2.5;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #efe3c8;
+    -fx-prompt-text-fill: #7a7468;
+    -fx-highlight-fill: #c4963d;
+    -fx-highlight-text-fill: #1f160b;
+    -fx-font-family: "Palatino Linotype";
     -fx-font-size: 18px;
-    -fx-border-color: #2f4259;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-padding: 10px 14px;
+    -fx-padding: 9px 14px;
 }
 
-.panel-card {
-    -fx-background-color: #172231;
-    -fx-border-color: #293a4f;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 16px;
-    -fx-background-radius: 16px;
-    -fx-padding: 20px;
+.text-input:focused {
+    -fx-background-color: #e9c77b, #0e1013, linear-gradient(to bottom, #1a1d22, #23272d);
+}
+
+.panel-card, .panel-card-selected, .modal-box {
+    -fx-background-color: transparent;
+    -fx-border-image-source: url("images/ui/panel.png");
+    -fx-border-image-slice: 26 fill;
+    -fx-border-image-width: 26;
+    -fx-border-image-repeat: stretch;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.75), 20, 0.2, 0, 6);
 }
 
 .panel-card-selected {
-    -fx-background-color: #1a2738;
-    -fx-border-color: #e3f0ea;
-    -fx-border-width: 2px;
-    -fx-border-radius: 16px;
-    -fx-background-radius: 16px;
-    -fx-padding: 20px;
+    -fx-border-image-source: url("images/ui/panel_gold.png");
+    -fx-effect: dropshadow(gaussian, rgba(230, 190, 100, 0.55), 24, 0.15, 0, 0);
 }
 
 .card-divider {
-    -fx-background-color: #26364a;
+    -fx-background-color: linear-gradient(to right, transparent, #7a6a48 15%, #7a6a48 85%, transparent);
     -fx-pref-height: 1px;
     -fx-max-height: 1px;
 }
 
 .selected-badge {
-    -fx-background-color: #e3f0ea;
-    -fx-text-fill: #131c29;
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #f6dc96, #c4963d);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3px;
+    -fx-text-fill: #1f160b;
+    -fx-font-family: "Palatino Linotype";
     -fx-font-size: 10px;
     -fx-font-weight: bold;
-    -fx-background-radius: 999px;
     -fx-padding: 3px 12px;
 }
 
 .rule-number-badge {
-    -fx-background-color: #e3f0ea;
-    -fx-text-fill: #131c29;
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #f6dc96, #c4963d);
+    -fx-background-insets: 0, 1;
     -fx-background-radius: 999px;
-    -fx-min-width: 26px;
-    -fx-min-height: 26px;
+    -fx-text-fill: #1f160b;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-min-width: 28px;
+    -fx-min-height: 28px;
     -fx-alignment: center;
 }
 
-.difficulty-option {
-    -fx-background-color: #131c29;
-    -fx-text-fill: #e3f0ea;
-    -fx-border-color: #2c3e54;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-padding: 10px 14px;
-    -fx-cursor: hand;
+.rule-intro {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #efe3c8;
 }
 
-.difficulty-option-active {
-    -fx-background-color: #e3f0ea;
-    -fx-text-fill: #131c29;
-    -fx-border-color: #e3f0ea;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
-    -fx-padding: 10px 14px;
-    -fx-cursor: hand;
+.rule-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #efe3c8;
 }
 
 .deck-selector-card {
-    -fx-background-color: #131c29;
-    -fx-border-color: #2c3e54;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 12px;
-    -fx-background-radius: 12px;
+    -fx-background-color: #0e1013;
+    -fx-border-color: #4a4f57;
+    -fx-border-width: 2px;
     -fx-cursor: hand;
-    -fx-opacity: 0.65;
+    -fx-opacity: 0.5;
+}
+
+.deck-selector-card:hover {
+    -fx-opacity: 0.8;
 }
 
 .deck-selector-card-active {
-    -fx-background-color: #1b293b;
-    -fx-border-color: #e3f0ea;
-    -fx-border-width: 2.5px;
-    -fx-border-radius: 12px;
-    -fx-background-radius: 12px;
+    -fx-background-color: #0e1013;
+    -fx-border-color: #f6dc96, #8a6a2c;
+    -fx-border-width: 1.5px, 1.5px;
+    -fx-border-insets: 0, 1.5px;
     -fx-cursor: hand;
     -fx-opacity: 1.0;
+    -fx-effect: dropshadow(gaussian, rgba(230, 190, 100, 0.55), 16, 0.1, 0, 0);
+}
+
+.deck-option-label {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f6dc96;
+    -fx-background-color: rgba(10, 11, 13, 0.88);
+    -fx-border-color: rgba(196, 150, 61, 0.7);
+    -fx-padding: 2px 10px;
 }
 
 /* ---------- menu ---------- */
 
 .menu-background {
-    -fx-background-color: radial-gradient(center 50% 40%, radius 80%, #1b2a3f, #131c29);
+    -fx-background-color: #0c0b0a;
+    -fx-background-image: url("images/backgrounds/menu.jpg"), url("images/backgrounds/veil.png");
+    -fx-background-size: cover, stretch;
+    -fx-background-position: center center, center center;
+    -fx-background-repeat: no-repeat, no-repeat;
+}
+
+.menu-panel {
+    -fx-padding: 34px 40px 34px 40px;
 }
 
 .menu-record {
-    -fx-font-size: 11px;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-text-fill: #647c90;
+    -fx-text-fill: #e9c77b;
     -fx-padding: 12px 0 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 6, 0.6, 0, 1);
 }
 
 .menu-card {
-    -fx-background-color: #182332;
-    -fx-border-color: #7aa7c7;
-    -fx-border-width: 2px;
-    -fx-border-radius: 14px;
-    -fx-background-radius: 14px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 14, 0.2, 0, 4);
+    -fx-background-color: #0e1013;
+    -fx-border-color: #f6dc96, #6b4a18;
+    -fx-border-width: 1.5px, 1.5px;
+    -fx-border-insets: 0, 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 18, 0.25, 0, 6);
 }
 
 .transparent-scroll {
@@ -222,232 +343,387 @@
     -fx-background-color: transparent;
 }
 
+.transparent-scroll .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.transparent-scroll .scroll-bar .thumb {
+    -fx-background-color: #8a6a2c;
+    -fx-background-radius: 999px;
+}
+
+.transparent-scroll .scroll-bar .increment-button,
+.transparent-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.transparent-scroll .scroll-bar .increment-arrow,
+.transparent-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- board ---------- */
+
+.board-background {
+    -fx-background-color: #120c08;
+    -fx-background-image: url("images/backgrounds/table.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.turn-title {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9c77b;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 6, 0.5, 0, 1);
+}
+
 /* ---------- HUD ---------- */
 
-.hud-player-name {
-    -fx-font-family: "Georgia", serif;
-    -fx-font-size: 20px;
+.hud-panel {
+    -fx-background-color: transparent;
+    -fx-border-image-source: url("images/ui/panel.png");
+    -fx-border-image-slice: 26 fill;
+    -fx-border-image-width: 15;
+    -fx-border-image-repeat: stretch;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 14, 0.2, 0, 4);
+}
+
+.hud-current {
+    -fx-border-image-source: url("images/ui/panel_gold.png");
+    -fx-effect: dropshadow(gaussian, rgba(230, 190, 100, 0.50), 20, 0.15, 0, 0);
+}
+
+.hud-turn-badge {
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #f6dc96, #c4963d);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3px;
+    -fx-text-fill: #1f160b;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 9px;
     -fx-font-weight: bold;
-    -fx-text-fill: #e3f0ea;
+    -fx-padding: 2px 9px;
+}
+
+.hud-player-name {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9c77b;
 }
 
 .badge-deck {
-    -fx-background-color: #26394f;
-    -fx-text-fill: #8ec5fc;
     -fx-font-size: 9px;
     -fx-font-weight: bold;
-    -fx-background-radius: 999px;
-    -fx-padding: 3px 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 2px 9px;
+}
+
+.badge-hero {
+    -fx-background-color: rgba(111, 163, 216, 0.18);
+    -fx-border-color: rgba(111, 163, 216, 0.65);
+    -fx-text-fill: #b4d4f2;
+}
+
+.badge-monster {
+    -fx-background-color: rgba(208, 83, 63, 0.18);
+    -fx-border-color: rgba(208, 83, 63, 0.7);
+    -fx-text-fill: #f4a592;
 }
 
 .hud-life-value {
-    -fx-font-size: 28px;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 26px;
     -fx-font-weight: bold;
-    -fx-text-fill: #e3f0ea;
+    -fx-text-fill: #efe3c8;
 }
 
 .life-bar {
-    -fx-pref-height: 6px;
-    -fx-pref-width: 135px;
+    -fx-pref-height: 10px;
+    -fx-pref-width: 140px;
 }
 
 .life-bar .track {
-    -fx-background-color: #1e2c3d;
-    -fx-background-radius: 999px;
+    -fx-background-color: #6a7079, #0b0c0e;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 2px;
 }
 
 .life-bar .bar {
-    -fx-background-color: #7aa7c7;
-    -fx-background-radius: 999px;
+    -fx-background-color: linear-gradient(to bottom, #b3dd97, #6aa152 55%, #3f6e2f);
+    -fx-background-insets: 1;
+    -fx-background-radius: 1px;
+    -fx-padding: 4px;
+}
+
+.life-bar-low .bar {
+    -fx-background-color: linear-gradient(to bottom, #f6a08a, #c4402c 55%, #7a2016);
 }
 
 .hud-points {
-    -fx-font-size: 13px;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-text-fill: #a7c4bc;
+    -fx-text-fill: #d6c7a6;
 }
 
-/* ---------- campo e cartas ---------- */
+.hud-hint {
+    -fx-font-size: 9px;
+    -fx-text-fill: #e9c77b;
+}
+
+/* ---------- field and cards ---------- */
 
 .field-slot {
-    -fx-background-color: rgba(23, 34, 49, 0.55);
-    -fx-border-color: #2b3d54;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 14px;
-    -fx-background-radius: 14px;
+    -fx-background-color: rgba(201, 166, 94, 0.22), rgba(0, 0, 0, 0.45);
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 6px, 5px;
     -fx-min-width: 162px;
-    -fx-min-height: 205px;
+    -fx-min-height: 178px;
     -fx-max-width: 162px;
-    -fx-max-height: 205px;
+    -fx-max-height: 178px;
 }
 
 .field-slot-available {
-    -fx-background-color: rgba(34, 52, 74, 0.72);
-    -fx-border-color: #8ec5fc;
+    -fx-background-color: rgba(233, 199, 123, 0.10);
+    -fx-border-color: #e9c77b;
     -fx-border-style: dashed;
     -fx-border-width: 2px;
-    -fx-border-radius: 14px;
-    -fx-background-radius: 14px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
 }
 
 .card-container {
-    -fx-background-color: #182332;
-    -fx-border-color: #7aa7c7;
+    -fx-background-color: #0e1013;
+    -fx-border-color: #8a7a5e;
     -fx-border-width: 2px;
-    -fx-border-radius: 11px;
-    -fx-background-radius: 11px;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0.25, 0, 3);
+}
+
+.card-hero {
+    -fx-border-color: linear-gradient(to bottom, #b4d4f2 0%, #6fa3d8 45%, #34557c 100%);
+}
+
+.card-monster {
+    -fx-border-color: linear-gradient(to bottom, #f2a08c 0%, #d0533f 45%, #7a2419 100%);
+}
+
+.card-container:hover {
+    -fx-effect: dropshadow(gaussian, rgba(239, 227, 200, 0.45), 14, 0.1, 0, 0);
 }
 
 .card-selected-hand {
-    -fx-border-color: #e3f0ea;
+    -fx-border-color: #f6dc96;
     -fx-border-width: 3px;
-    -fx-translate-y: -8px;
+    -fx-translate-y: -10px;
+    -fx-effect: dropshadow(gaussian, rgba(230, 190, 100, 0.9), 18, 0.25, 0, 0);
 }
 
 .card-attacker {
-    -fx-border-color: #e3f0ea;
+    -fx-border-color: #f6dc96;
     -fx-border-width: 3px;
+    -fx-effect: dropshadow(gaussian, rgba(230, 190, 100, 0.9), 18, 0.25, 0, 0);
 }
 
 .card-target {
-    -fx-border-color: #f08a8a;
-    -fx-border-width: 2.5px;
+    -fx-border-color: #f2735c;
+    -fx-border-width: 3px;
+    -fx-effect: dropshadow(gaussian, rgba(208, 83, 63, 0.9), 18, 0.25, 0, 0);
 }
 
 .card-back {
-    -fx-background-color: linear-gradient(to bottom right, #2e445e, #1d2d40);
-    -fx-border-color: #6b88a8;
+    -fx-background-color: linear-gradient(to bottom right, #3a2a1c 0%, #22170f 55%, #150e09 100%);
+    -fx-border-color: #c4963d;
     -fx-border-width: 1.5px;
-    -fx-border-radius: 10px;
-    -fx-background-radius: 10px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.7), 6, 0.1, 0, 2);
+}
+
+.deck-count {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f6dc96;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.95), 4, 0.6, 0, 1);
 }
 
 .stat-box-active {
-    -fx-background-color: #e3f0ea;
-    -fx-text-fill: #131c29;
-    -fx-background-radius: 6px;
-    -fx-padding: 3px 9px;
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #f6dc96, #c4963d);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px 8px;
 }
 
 .stat-box-inactive {
-    -fx-background-color: rgba(19, 28, 41, 0.92);
-    -fx-text-fill: #e3f0ea;
-    -fx-border-color: #3a4f68;
-    -fx-border-width: 1px;
-    -fx-border-radius: 6px;
-    -fx-background-radius: 6px;
-    -fx-padding: 3px 9px;
+    -fx-background-color: #6a7079, rgba(14, 16, 19, 0.92);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 2px 8px;
+}
+
+.stat-title {
+    -fx-font-size: 7px;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.stat-box-active .stat-title {
+    -fx-text-fill: #5a3f14;
+}
+
+.stat-box-active .stat-value {
+    -fx-text-fill: #1f160b;
+}
+
+.stat-box-inactive .stat-title {
+    -fx-text-fill: #c9ad6e;
+}
+
+.stat-box-inactive .stat-value {
+    -fx-text-fill: #efe3c8;
+}
+
+.card-art-name {
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #efe3c8;
+    -fx-background-color: rgba(10, 11, 13, 0.7);
+    -fx-padding: 3 6;
+    -fx-background-radius: 4;
 }
 
 .card-state-badge {
-    -fx-background-color: #e3f0ea;
-    -fx-text-fill: #131c29;
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #f6dc96, #c4963d);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3px;
+    -fx-text-fill: #1f160b;
     -fx-font-size: 9px;
     -fx-font-weight: bold;
-    -fx-background-radius: 999px;
     -fx-padding: 2px 10px;
 }
 
+.card-state-badge-target {
+    -fx-background-color: #4a120b, linear-gradient(to bottom, #f2735c, #a8321f);
+    -fx-text-fill: #fff1ea;
+}
+
 .card-tooltip {
-    -fx-background-color: #172231;
-    -fx-text-fill: #e3f0ea;
+    -fx-background-color: #6a7079, #17191d;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 4px;
+    -fx-text-fill: #efe3c8;
     -fx-font-size: 12px;
-    -fx-border-color: #364b63;
-    -fx-border-width: 1px;
-    -fx-background-radius: 8px;
-    -fx-border-radius: 8px;
     -fx-padding: 8px 10px;
 }
 
-/* ---------- dados e arena ---------- */
+/* ---------- dice and arena ---------- */
 
 .dice-face {
-    -fx-background-color: #e3f0ea;
-    -fx-background-radius: 8px;
+    -fx-background-color: #6b4a18, linear-gradient(to bottom right, #fbf4e2 0%, #e2d2ac 100%);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 7px, 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.75), 6, 0.3, 0, 2);
 }
 
 .dice-dot {
-    -fx-fill: #131c29;
+    -fx-fill: #3a1d12;
 }
 
-.dice-block-attacker {
-    -fx-background-color: rgba(23, 34, 49, 0.9);
-    -fx-border-color: #7aa7c7;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 12px;
-    -fx-background-radius: 12px;
-    -fx-padding: 8px 14px;
+.dice-block-attacker, .dice-block-defender {
+    -fx-background-color: transparent;
+    -fx-border-image-source: url("images/ui/panel_gold.png");
+    -fx-border-image-slice: 26 fill;
+    -fx-border-image-width: 10;
+    -fx-border-image-repeat: stretch;
+    -fx-padding: 2px 6px;
 }
 
 .dice-block-defender {
-    -fx-background-color: rgba(45, 22, 28, 0.6);
-    -fx-border-color: #8a4a55;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 12px;
-    -fx-background-radius: 12px;
-    -fx-padding: 8px 14px;
+    -fx-border-image-source: url("images/ui/panel.png");
 }
 
 .dice-owner-attacker {
     -fx-font-size: 10px;
     -fx-font-weight: bold;
-    -fx-text-fill: #8ec5fc;
+    -fx-text-fill: #f6dc96;
 }
 
 .dice-owner-defender {
     -fx-font-size: 10px;
     -fx-font-weight: bold;
-    -fx-text-fill: #f08a8a;
+    -fx-text-fill: #f4a592;
+}
+
+.dice-power {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #efe3c8;
 }
 
 .arena-status-pill {
-    -fx-background-color: #172231;
-    -fx-text-fill: #c5d6e5;
+    -fx-background-color: #8a6a2c, rgba(12, 13, 15, 0.92);
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 3px;
+    -fx-text-fill: #efe3c8;
     -fx-font-size: 12px;
-    -fx-border-color: #364c66;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 999px;
-    -fx-background-radius: 999px;
     -fx-padding: 8px 24px;
 }
 
-/* ---------- invocar carta ---------- */
+/* ---------- summon a card ---------- */
 
 .summon-chooser {
-    -fx-background-color: rgba(19, 28, 41, 0.92);
-    -fx-border-color: #364b63;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 12px;
-    -fx-background-radius: 12px;
+    -fx-background-color: #8a6a2c, rgba(14, 16, 19, 0.95);
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 4px;
     -fx-padding: 10px 12px;
 }
 
 .mode-button-attack {
-    -fx-background-color: #e3f0ea;
-    -fx-background-radius: 8px;
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #f6dc96, #c4963d);
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 3px;
     -fx-padding: 6px 12px;
     -fx-cursor: hand;
 }
 
+.mode-button-attack:hover {
+    -fx-background-color: #5a3f14, linear-gradient(to bottom, #fff0c4, #d4a94f);
+}
+
 .mode-button-defense {
-    -fx-background-color: #1e2d42;
-    -fx-border-color: #7aa7c7;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 8px;
-    -fx-background-radius: 8px;
+    -fx-background-color: #6fa3d8, #18222e;
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 3px;
     -fx-padding: 6px 12px;
     -fx-cursor: hand;
+}
+
+.mode-button-defense:hover {
+    -fx-background-color: #b4d4f2, #22324a;
 }
 
 .mode-button-attack .mode-button-name,
 .mode-button-attack .mode-button-value {
-    -fx-text-fill: #131c29;
+    -fx-text-fill: #1f160b;
 }
 
 .mode-button-defense .mode-button-name,
 .mode-button-defense .mode-button-value {
-    -fx-text-fill: #e3f0ea;
+    -fx-text-fill: #d6e6f7;
 }
 
 .mode-button-name {
@@ -456,21 +732,41 @@
 }
 
 .mode-button-value {
-    -fx-font-size: 14px;
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
 }
 
 /* ---------- overlays ---------- */
 
 .overlay-background {
-    -fx-background-color: rgba(11, 17, 26, 0.88);
+    -fx-background-color: rgba(6, 6, 8, 0.82);
+}
+
+/* the pass screen is opaque, so the next player cannot see the hand of the other one */
+.help-overlay, .pass-overlay {
+    -fx-background-color: #0c0b0a;
+    -fx-background-image: url("images/backgrounds/dungeon.jpg"), url("images/backgrounds/veil.png");
+    -fx-background-size: cover, stretch;
+    -fx-background-position: center center, center center;
+    -fx-background-repeat: no-repeat, no-repeat;
 }
 
 .modal-box {
-    -fx-background-color: #172231;
-    -fx-border-color: #364b63;
-    -fx-border-width: 1.5px;
-    -fx-border-radius: 18px;
-    -fx-background-radius: 18px;
     -fx-padding: 28px 36px;
+}
+
+/* ---------- end of the match ---------- */
+
+.score-value {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #efe3c8;
+}
+
+.score-value-big {
+    -fx-font-family: "Palatino Linotype";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e9c77b;
 }
