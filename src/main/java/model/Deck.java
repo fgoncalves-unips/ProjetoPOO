@@ -35,11 +35,11 @@ public class Deck {
      */
     public static Deck createHeroDeck() {
         List<Card> list = new ArrayList<>();
-        list.add(new HeroCard("Sir Daniel", 6, 4));
-        list.add(new HeroCard("Abdelram", 5, 5));
-        list.add(new HeroCard("Fernarwen", 7, 2));
-        list.add(new HeroCard("Peritcho", 4, 7));
-        list.add(new HeroCard("Sakalazaringoshe", 5, 3));
+        list.add(new HeroCard("Sir Daniel", 6, 4, "Esqueceu a outra espada em casa"));
+        list.add(new HeroCard("Abdelram", 5, 5, "O emissário divino"));
+        list.add(new HeroCard("Fernarwen", 7, 2, "Um tiro, uma morte"));
+        list.add(new HeroCard("Peritcho", 4, 7, "O dealer real"));
+        list.add(new HeroCard("Sakalazaringoshe", 5, 3, "O grande mago"));
 
         Deck deck = new Deck(list);
         Collections.shuffle(deck.cards);
@@ -53,11 +53,11 @@ public class Deck {
      */
     public static Deck createMonsterDeck() {
         List<Card> list = new ArrayList<>();
-        list.add(new MonsterCard("Benji The Third", 7, 3));
-        list.add(new MonsterCard("Herrawton", 6, 4));
-        list.add(new MonsterCard("Demon Lord Mint", 3, 8));
-        list.add(new MonsterCard("Diognell", 5, 3));
-        list.add(new MonsterCard("John Skelly", 4, 4));
+        list.add(new MonsterCard("Benji The Third", 7, 3, "O terceiro príncipe"));
+        list.add(new MonsterCard("Herrawton", 6, 4, "A espada fantasma"));
+        list.add(new MonsterCard("Demon Lord Mint", 3, 8, "Cospe menta tóxica"));
+        list.add(new MonsterCard("Diognell", 5, 3, "Vai aparecer no teu pesadelo"));
+        list.add(new MonsterCard("John Skelly", 4, 4, "Primo do John Pork"));
 
         Deck deck = new Deck(list);
         Collections.shuffle(deck.cards);

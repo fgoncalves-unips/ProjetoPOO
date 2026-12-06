@@ -5,7 +5,7 @@ import java.util.Objects;
 /**
  * Base class for all the cards in the game.
  * Keeps what heroes and monsters have in common: name, attack, defense,
- * theme, mode and the turns since the last mode change.
+ * theme, mode, the turns since the last mode change and a short description.
  */
 public abstract class Card {
 
@@ -15,20 +15,23 @@ public abstract class Card {
     private Theme theme;
     private Mode mode;
     private int turnsSinceModeChange;
+    private String description;
 
     /**
      * Creates a card. It starts in attack mode.
      *
-     * @param name    name of the card
-     * @param attack  attack value (ATK)
-     * @param defense defense value (DEF)
-     * @param theme   theme of the deck the card belongs to
+     * @param name        name of the card
+     * @param attack      attack value (ATK)
+     * @param defense     defense value (DEF)
+     * @param theme       theme of the deck the card belongs to
+     * @param description short text about the card, shown in the interface
      */
-    public Card(String name, int attack, int defense, Theme theme) {
+    public Card(String name, int attack, int defense, Theme theme, String description) {
         this.name = name;
         this.attack = attack;
         this.defense = defense;
         this.theme = theme;
+        this.description = description;
         this.mode = Mode.ATTACK;
         this.turnsSinceModeChange = 0;
     }
@@ -164,6 +167,20 @@ public abstract class Card {
      */
     public void setTurnsSinceModeChange(int turnsSinceModeChange) {
         this.turnsSinceModeChange = turnsSinceModeChange;
+    }
+
+    /**
+     * @return short description of the card
+     */
+    public String getDescription() {
+        return description;
+    }
+
+    /**
+     * @param description new description of the card
+     */
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     /**
