@@ -2,6 +2,6 @@ package view;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Olá Brightstartianos!");
+        FinalRollApp.main(args);
     }
 }
