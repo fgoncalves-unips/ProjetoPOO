@@ -1,3 +1,5 @@
+package view;
+
 import controller.GameController;
 import model.Card;
 import model.Deck;
@@ -27,8 +29,8 @@ public class ConsoleGame {
     public static void main(String[] args) {
         System.out.println("=== Final Roll: Battle (console) ===");
 
-        Player player1 = createPlayer(1);
-        Player player2 = createPlayer(2);
+        Player player1 = createPlayer(1, null);
+        Player player2 = createPlayer(2, player1.getName());
         Difficulty difficulty = chooseDifficulty();
 
         GameController controller = new GameController(player1, player2, difficulty);
@@ -52,6 +54,11 @@ public class ConsoleGame {
             if (!controller.isGameOver()) {
                 try {
                     controller.executeTurn(controller.getCurrentPlayer(), controller.getOpponent());
+                    if (controller.isGameOver()) {
+                        System.out.println("Nobody can attack anymore, the highest score wins ("
+                                + controller.getPlayer1().calculateFinalScore() + " vs "
+                                + controller.getPlayer2().calculateFinalScore() + ").");
+                    }
                 } catch (InvalidActionException e) {
                     System.out.println("Error: " + e.getMessage());
                 }
@@ -214,11 +221,21 @@ public class ConsoleGame {
         }
     }
 
-    private static Player createPlayer(int number) {
-        System.out.print("Name of player " + number + ": ");
-        String name = scanner.nextLine().trim();
-        if (name.isEmpty()) {
-            name = "Player " + number;
+    // usedName is the name of the other player (null for the first player)
+    private static Player createPlayer(int number, String usedName) {
+        String name = "";
+        boolean valid = false;
+        while (!valid) {
+            System.out.print("Name of player " + number + ": ");
+            name = scanner.nextLine().trim();
+            if (name.isEmpty()) {
+                name = "Player " + number;
+            }
+            if (usedName != null && name.equalsIgnoreCase(usedName)) {
+                System.out.println("That name is already used by the other player, choose another one.");
+            } else {
+                valid = true;
+            }
         }
         int theme = readInt("Deck (1 - Heroes, 2 - Monsters): ", 1, 2);
         if (theme == 1) {

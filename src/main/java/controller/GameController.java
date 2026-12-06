@@ -102,8 +102,13 @@ public class GameController {
      * Both players go back to 100 life and 0 points, get a new shuffled deck
      * and 2 free cards in the hand. Then the first turn of player 1 starts.
      * The score history is kept, so the maximum score stays between games.
+     *
+     * @throws IllegalArgumentException if both players have the same name
      */
     public void startGame() {
+        if (player1.getName().trim().equalsIgnoreCase(player2.getName().trim())) {
+            throw new IllegalArgumentException("The two players cannot have the same name.");
+        }
         resetPlayer(player1);
         resetPlayer(player2);
         currentPlayer = player1;
@@ -171,7 +176,6 @@ public class GameController {
 
     /**
      * Checks if the current player can attack in this turn.
-     * Nobody attacks in their first turn and, in hard mode, only in even turns.
      * Nobody attacks in their first turn and, in hard mode, only in even turns.
      *
      * @return true if attacks are allowed in this turn
@@ -329,6 +333,8 @@ public class GameController {
 
     /**
      * Ends the turn of the current player and starts the turn of the opponent.
+     * If no player can attack again (no cards left to play and no card that is or can be
+     * in attack mode), the game ends and the player with the highest final score wins.
      *
      * @param current  player whose turn is ending
      * @param opponent the other player
@@ -340,6 +346,10 @@ public class GameController {
         checkNoCombatPending();
         if (current != this.currentPlayer || opponent != this.opponent) {
             throw new InvalidActionException("It is not the turn of " + current.getName() + ".");
+        }
+        if (!canStillAttack(player1) && !canStillAttack(player2)) {
+            endGame(getHighestScorePlayer());
+            return;
         }
         this.currentPlayer = opponent;
         this.opponent = current;
@@ -474,6 +484,35 @@ public class GameController {
         combatDefender = null;
         attackerRoll = 0;
         defenderRoll = 0;
+    }
+
+    // true if the player can still attack in a future turn: has a card in attack mode,
+    // a card in defense that can change mode (not in hard mode), or cards to buy or
+    // summon and a free slot to put them
+    private boolean canStillAttack(Player player) {
+        boolean freeSlot = false;
+        for (Card card : player.getField()) {
+            if (card == null) {
+                freeSlot = true;
+            } else if (card.getMode() == Mode.ATTACK || difficulty != Difficulty.HARD) {
+                return true;
+            }
+        }
+        return freeSlot && (player.getDeck().size() > 0 || !player.getHand().isEmpty());
+    }
+
+    // player with the highest final score; if it is a tie, the one with more life,
+    // and if it is still a tie, player 2 (because player 1 started the game)
+    private Player getHighestScorePlayer() {
+        int score1 = player1.calculateFinalScore();
+        int score2 = player2.calculateFinalScore();
+        if (score1 != score2) {
+            return score1 > score2 ? player1 : player2;
+        }
+        if (player1.getLife() > player2.getLife()) {
+            return player1;
+        }
+        return player2;
     }
 
     private boolean hasCardsOnField(Player player) {
