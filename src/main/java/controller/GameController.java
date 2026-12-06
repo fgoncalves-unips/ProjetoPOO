@@ -10,6 +10,8 @@ import model.NotEnoughPointsException;
 import model.Player;
 import model.Theme;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,11 +33,15 @@ public class GameController {
     /** Cards each player gets for free in the hand when the game starts. */
     public static final int STARTING_HAND = 2;
 
+    /** File where the scores of the games are saved. */
+    public static final String SCORES_FILE = "scores.csv";
+
     private Player player1;
     private Player player2;
     private Dice dice;
     private Difficulty difficulty;
     private List<Integer> scoreHistory;
+    private ScoreFileHandler scoreFile;
 
     // name of the player that has the maximum score
     private String maxScorePlayerName;
@@ -79,6 +85,16 @@ public class GameController {
         this.attackedThisTurn = new ArrayList<>();
         this.currentPlayer = player1;
         this.opponent = player2;
+
+        // scores of the previous games, saved in the file
+        this.scoreFile = new ScoreFileHandler(SCORES_FILE);
+        try {
+            scoreFile.loadScores(this);
+        } catch (FileNotFoundException e) {
+            // first time the game runs, there are no scores yet
+        } catch (IOException e) {
+            System.out.println("Could not read the scores: " + e.getMessage());
+        }
     }
 
     /**
@@ -155,6 +171,7 @@ public class GameController {
 
     /**
      * Checks if the current player can attack in this turn.
+     * Nobody attacks in their first turn and, in hard mode, only in even turns.
      * Nobody attacks in their first turn and, in hard mode, only in even turns.
      *
      * @return true if attacks are allowed in this turn
@@ -411,14 +428,31 @@ public class GameController {
         return combatDefender.calculatePower(defenderRoll);
     }
 
-    // the winner's final score goes to the history
+    /**
+     * Adds a score to the history of games and updates the name of the
+     * player with the maximum score. Used when a game ends and when the
+     * scores are read from the file.
+     *
+     * @param name  name of the winner
+     * @param score final score of the winner
+     */
+    public void addScore(String name, int score) {
+        if (scoreHistory.isEmpty() || score > getMaxScore()) {
+            maxScorePlayerName = name;
+        }
+        scoreHistory.add(score);
+    }
+
+    // the winner's final score goes to the history and to the file
     private void endGame(Player winner) {
         this.winner = winner;
         int score = winner.calculateFinalScore();
-        if (scoreHistory.isEmpty() || score > getMaxScore()) {
-            maxScorePlayerName = winner.getName();
+        addScore(winner.getName(), score);
+        try {
+            scoreFile.saveScore(winner.getName(), score);
+        } catch (IOException e) {
+            System.out.println("Could not save the score: " + e.getMessage());
         }
-        scoreHistory.add(score);
     }
 
     private void checkGameNotOver() throws InvalidActionException {
