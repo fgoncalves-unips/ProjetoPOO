@@ -16,7 +16,7 @@ Projeto desenvolvido no âmbito da unidade curricular de **Programação Orienta
 
 ## Como Funciona o Jogo
 
-* **Objetivo:** Cada jogador começa com **100 pontos de vida** (`Player.STARTING_LIFE`). Vence quem reduzir a vida do adversário a `0` primeiro.
+* **Objetivo:** Cada jogador começa com **100 pontos de vida** (`Player.STARTING_LIFE`). Vence quem reduzir a vida do adversário a `0` primeiro. Se, no fim de um turno, já nenhum jogador puder atacar (sem cartas para comprar ou invocar e sem cartas que possam ficar em modo Ataque), o jogo acaba e vence quem tiver a maior pontuação final.
 * **Baralhos Temáticos:** Os jogadores escolhem entre o baralho de **Heróis** (`Theme.HEROES`) ou de **Monstros** (`Theme.MONSTERS`), cada um com 5 cartas baralhadas. Cada jogador começa com **2 cartas na mão** (`GameController.STARTING_HAND`).
 * **Estrutura do Turno:**
     1. **Início do turno:** O jogador recebe **+5 pontos** (`Player.POINTS_PER_TURN`).
@@ -31,7 +31,8 @@ Projeto desenvolvido no âmbito da unidade curricular de **Programação Orienta
     * **Campo adversário vazio:** O ataque causa **dano direto** à vida do rival igual ao poder do atacante (sem os +20 pontos, que só se ganham ao destruir uma carta).
 * **Reroll:** Depois de lançados os dados, o atacante pode gastar **30 pontos** para relançar o seu dado.
 * **Pontuação Final:** Soma da vida restante com os pontos acumulados (`Player.calculateFinalScore()`).
-* **Pontuação Máxima:** No fim de cada partida, a pontuação final do vencedor é guardada no `scoreHistory`. A maior (`GameController.getMaxScore()`) aparece no menu, na configuração do duelo e no ecrã final, com o nome de quem a obteve.
+* **Pontuação Máxima:** No fim de cada partida, a pontuação final do vencedor é guardada no `scoreHistory` e no ficheiro `scores.csv` (ver [Ficheiro de pontuações](#ficheiro-de-pontuações)). A maior (`GameController.getMaxScore()`) aparece no menu, na configuração do duelo e no ecrã final, com o nome de quem a obteve.
+* **Nomes:** Os dois jogadores não podem ter o mesmo nome (não se distinguem maiúsculas de minúsculas).
 
 ---
 
@@ -55,7 +56,19 @@ Projeto desenvolvido no âmbito da unidade curricular de **Programação Orienta
 | Peritcho | 4 | 7 | Diognell | 5 | 3 |
 | Sakalazaringoshe | 5 | 3 | John Skelly | 4 | 4 |
 
-As imagens das cartas estão em `src/images/cards/`. O nome de cada ficheiro é o nome da carta em minúsculas, com `_` no lugar dos espaços (por exemplo, `Benji The Third` → `monsters/benji_the_third.jpg`).
+Cada carta tem uma descrição própria (atributo `description` da `Card`, definido no `Deck`):
+
+| Herói | Descrição | Monstro | Descrição |
+| :--- | :--- | :--- | :--- |
+| Sir Daniel | Esqueceu a outra espada em casa | Benji The Third | O terceiro príncipe |
+| Abdelram | O emissário divino | Herrawton | A espada fantasma |
+| Fernarwen | Um tiro, uma morte | Demon Lord Mint | Cospe menta tóxica |
+| Peritcho | Fumador crítico | Diognell | Vai aparecer no teu pesadelo |
+| Sakalazaringoshe | O grande mago | John Skelly | Primo do John Pork |
+
+Na interface gráfica, ao passar o rato por cima de uma carta aparece o texto de `getSpecialDescription()` com os valores de ATQ e DEF. Este método é abstrato na `Card` e cada subclasse implementa-o à sua maneira: `HeroCard` devolve "Herói ..." e `MonsterCard` devolve "Monstro ...".
+
+As imagens das cartas estão em `src/main/resources/images/cards/`. O nome de cada ficheiro é o nome da carta em minúsculas, com `_` no lugar dos espaços (por exemplo, `Benji The Third` → `monsters/benji_the_third.jpg`).
 
 ---
 
@@ -72,55 +85,78 @@ O jogo usa exceções próprias, lançadas pela classe `Player` quando uma açã
 
 ## Estrutura do Projeto (MVC)
 
+O projeto usa **Maven** (`pom.xml`), com **Java 21** e **JavaFX 21** (`javafx-controls`).
+
 ```text
 ProjetoPOO/
-├── src/
-│   ├── Main.java                 (abre a interface JavaFX)
-│   ├── ConsoleGame.java          (versão de consola, para testes)
-│   ├── model/
-│   │   ├── Card.java, HeroCard.java, MonsterCard.java
-│   │   ├── Deck.java, Dice.java, Player.java
-│   │   ├── Difficulty.java, Mode.java, Theme.java
-│   │   └── InvalidActionException.java, NotEnoughPointsException.java
-│   ├── controller/
-│   │   └── GameController.java
-│   ├── view/
-│   │   ├── FinalRollApp.java     (Application do JavaFX)
-│   │   ├── Navigator.java        (troca de ecrãs)
-│   │   ├── MainMenuView.java, DuelSetupView.java, DifficultiesView.java
-│   │   ├── HowToPlayView.java, BoardView.java, GameOverView.java
-│   │   ├── UIComponents.java     (cartas, dado e animações)
-│   │   └── final-roll-battle.css
-│   └── images/
-│       └── cards/
-│           ├── heroes/
-│           └── monsters/
-└── README.md
+├── pom.xml
+├── README.md
+├── scores.csv                    (criado no fim da primeira partida, não vai para o Git)
+└── src/main/
+    ├── java/
+    │   ├── model/
+    │   │   ├── Card.java, HeroCard.java, MonsterCard.java
+    │   │   ├── Deck.java, Dice.java, Player.java
+    │   │   ├── Difficulty.java, Mode.java, Theme.java
+    │   │   └── InvalidActionException.java, NotEnoughPointsException.java
+    │   ├── controller/
+    │   │   ├── GameController.java
+    │   │   └── ScoreFileHandler.java (lê e grava o scores.csv)
+    │   └── view/
+    │       ├── Main.java             (ponto de entrada, abre a interface JavaFX)
+    │       ├── ConsoleGame.java      (versão de consola, para testes)
+    │       ├── FinalRollApp.java     (Application do JavaFX)
+    │       ├── Navigator.java        (troca de ecrãs)
+    │       ├── MainMenuView.java, DuelSetupView.java, DifficultiesView.java
+    │       ├── HowToPlayView.java, BoardView.java, GameOverView.java
+    │       └── UIComponents.java     (cartas, dado e animações)
+    └── resources/
+        ├── final-roll-battle.css     (estilos da interface)
+        └── images/
+            └── cards/
+                ├── heroes/
+                └── monsters/
 ```
 
 A `view` só mostra o jogo e envia as ações do jogador ao `GameController`, que valida as regras e altera o `model`.
 
 ---
 
-## Estado do Desenvolvimento
+## Ficheiro de pontuações
 
-- [x] Modelo (`model`) completo, conforme o diagrama UML
-- [x] Exceções próprias (`InvalidActionException`, `NotEnoughPointsException`)
-- [x] Imagens das cartas
-- [x] `GameController` (turnos, combate, reroll e pontuação máxima)
-- [x] Versão do jogo na consola para testes (`ConsoleGame`)
-- [ ] Interface gráfica em JavaFX (`view`)
-- [ ] JavaDoc gerado
+As pontuações ficam guardadas no ficheiro **`scores.csv`**, na pasta do projeto (ao lado do `pom.xml`). O nome do ficheiro está na constante `GameController.SCORES_FILE`.
+
+* É criado automaticamente no fim da primeira partida.
+* Cada linha tem o nome do vencedor e a sua pontuação final, separados por vírgula (por exemplo `Fernando,142`).
+* Ao abrir o jogo, o `GameController` lê o ficheiro através do `ScoreFileHandler` para saber a pontuação máxima.
+* Para recomeçar a pontuação máxima basta apagar o ficheiro.
+* Está no `.gitignore`, por isso não é enviado para o GitHub.
 
 ---
 
 ## Como Executar
 
+### Requisitos
+
+* **JDK 21**
+* **Maven** (já vem incluído no IntelliJ IDEA). As bibliotecas do JavaFX são descarregadas pelo Maven, não é preciso instalar o JavaFX à parte.
+
+### Interface gráfica (JavaFX)
+
+1. Abrir a pasta `ProjetoPOO` no **IntelliJ IDEA** como projeto Maven e esperar que o Maven carregue as dependências do `pom.xml`.
+2. Executar a classe `view.Main` (em `src/main/java/view/Main.java`), com o botão ▶ ao lado do método `main`.
+3. No menu, carregar em **INICIAR**, escrever o nome de cada jogador, escolher o baralho e a dificuldade e carregar em **INICIAR DUELO**.
+
+Em alternativa, pelo Maven: no IntelliJ, abrir o painel **Maven** (View › Tool Windows › Maven) e executar **Plugins › javafx › javafx:run**. Num terminal com o Maven instalado, na pasta do projeto:
+
+```bash
+mvn javafx:run
+```
+
 ### Versão de consola
 
-1. Abrir a pasta `ProjetoPOO` no **IntelliJ IDEA** com o **JDK 21**.
-2. Executar a classe `ConsoleGame` (em `src/`).
-3. Escrever o nome de cada jogador, escolher o baralho e a dificuldade e jogar pelo menu:
-    * `1` comprar carta · `2` jogar carta no campo · `3` mudar o modo de uma carta · `4` reroll · `0` terminar o turno e combater.
-4. No fim de cada partida aparecem o vencedor, as pontuações e a pontuação máxima.
-
+1. Executar a classe `view.ConsoleGame` (em `src/main/java/view/ConsoleGame.java`).
+2. Escrever o nome de cada jogador, escolher o baralho e a dificuldade e jogar pelo menu:
+    * `1` comprar carta · `2` invocar carta no campo · `3` mudar o modo de uma carta · `4` atacar · `5` desistir · `0` terminar o turno.
+3. Depois de lançados os dados de um ataque, o jogo pergunta se queres fazer reroll (se tiveres pontos suficientes).
+4. No fim de cada partida aparecem o vencedor, a sua pontuação e a pontuação máxima.
