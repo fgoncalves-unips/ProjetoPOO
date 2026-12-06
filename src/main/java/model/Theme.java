@@ -14,6 +14,8 @@ public enum Theme {
     private final String displayName;
 
     /**
+     * Creates a deck theme with the name shown in the interface.
+     *
      * @param displayName name shown in the interface
      */
     Theme(String displayName) {
@@ -21,6 +23,8 @@ public enum Theme {
     }
 
     /**
+     * Returns the name shown in the interface.
+     *
      * @return name shown in the interface
      */
     public String getDisplayName() {

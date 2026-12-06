@@ -173,6 +173,8 @@ public class Player {
     }
 
     /**
+     * Returns the name of the player.
+     *
      * @return name of the player
      */
     public String getName() {
@@ -180,6 +182,8 @@ public class Player {
     }
 
     /**
+     * Sets the name of the player.
+     *
      * @param name new name of the player
      */
     public void setName(String name) {
@@ -187,6 +191,8 @@ public class Player {
     }
 
     /**
+     * Returns the theme of the player's deck.
+     *
      * @return theme of the player's deck
      */
     public Theme getDeckTheme() {
@@ -194,6 +200,8 @@ public class Player {
     }
 
     /**
+     * Sets the theme of the deck.
+     *
      * @param deckTheme new theme of the deck
      */
     public void setDeckTheme(Theme deckTheme) {
@@ -201,6 +209,8 @@ public class Player {
     }
 
     /**
+     * Returns the current life of the player.
+     *
      * @return current life of the player
      */
     public int getLife() {
@@ -208,6 +218,8 @@ public class Player {
     }
 
     /**
+     * Sets the life of the player.
+     *
      * @param life new life of the player
      */
     public void setLife(int life) {
@@ -215,6 +227,8 @@ public class Player {
     }
 
     /**
+     * Returns the points of the player.
+     *
      * @return points of the player
      */
     public int getPoints() {
@@ -222,6 +236,8 @@ public class Player {
     }
 
     /**
+     * Sets the points of the player.
+     *
      * @param points new points of the player
      */
     public void setPoints(int points) {
@@ -229,6 +245,8 @@ public class Player {
     }
 
     /**
+     * Returns the cards in the player's hand.
+     *
      * @return cards in the player's hand
      */
     public List<Card> getHand() {
@@ -236,6 +254,8 @@ public class Player {
     }
 
     /**
+     * Sets the hand of the player.
+     *
      * @param hand new hand of the player
      */
     public void setHand(List<Card> hand) {
@@ -243,6 +263,8 @@ public class Player {
     }
 
     /**
+     * Returns the cards in the field (empty slots are null).
+     *
      * @return cards in the field (empty slots are null)
      */
     public Card[] getField() {
@@ -250,6 +272,8 @@ public class Player {
     }
 
     /**
+     * Sets the field of the player.
+     *
      * @param field new field of the player
      */
     public void setField(Card[] field) {
@@ -257,6 +281,8 @@ public class Player {
     }
 
     /**
+     * Returns the deck of the player.
+     *
      * @return deck of the player
      */
     public Deck getDeck() {
@@ -264,6 +290,8 @@ public class Player {
     }
 
     /**
+     * Sets the deck of the player.
+     *
      * @param deck new deck of the player
      */
     public void setDeck(Deck deck) {
@@ -271,6 +299,8 @@ public class Player {
     }
 
     /**
+     * Returns the number of turns the player has played.
+     *
      * @return number of turns the player has played
      */
     public int getTurnsPlayed() {
@@ -278,6 +308,8 @@ public class Player {
     }
 
     /**
+     * Sets the number of turns played.
+     *
      * @param turnsPlayed number of turns played
      */
     public void setTurnsPlayed(int turnsPlayed) {
@@ -285,6 +317,8 @@ public class Player {
     }
 
     /**
+     * Returns true if the player already bought a card this turn.
+     *
      * @return true if the player already bought a card this turn
      */
     public boolean isBoughtThisTurn() {
@@ -292,6 +326,8 @@ public class Player {
     }
 
     /**
+     * Sets whether the player bought a card this turn.
+     *
      * @param boughtThisTurn true if the player bought a card this turn
      */
     public void setBoughtThisTurn(boolean boughtThisTurn) {

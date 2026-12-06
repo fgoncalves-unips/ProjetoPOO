@@ -34,6 +34,8 @@ public class Navigator {
     }
 
     /**
+     * Returns the root node where the screens are shown.
+     *
      * @return root node where the screens are shown
      */
     public StackPane getRoot() {
@@ -41,6 +43,8 @@ public class Navigator {
     }
 
     /**
+     * Returns the controller of the game.
+     *
      * @return controller of the game
      */
     public GameController getController() {

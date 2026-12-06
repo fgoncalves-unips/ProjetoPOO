@@ -35,6 +35,8 @@ public class Dice {
     }
 
     /**
+     * Returns the result of the last roll, or 0 if the dice was not rolled yet.
+     *
      * @return result of the last roll, or 0 if the dice was not rolled yet
      */
     public int getLastResult() {
@@ -42,6 +44,8 @@ public class Dice {
     }
 
     /**
+     * Sets the result of the last roll.
+     *
      * @param lastResult result of the last roll
      */
     public void setLastResult(int lastResult) {

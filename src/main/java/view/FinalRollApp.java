@@ -13,6 +13,12 @@ import java.nio.file.Path;
  */
 public class FinalRollApp extends Application {
 
+    /**
+     * Creates the JavaFX application. JavaFX calls it when the application is launched.
+     */
+    public FinalRollApp() {
+    }
+
     // looks for the CSS in the classpath and, if it is not there, in the project folders
     private String resolveCssUrl() {
         URL res = getClass().getResource("/final-roll-battle.css");
@@ -58,6 +64,11 @@ public class FinalRollApp extends Application {
         primaryStage.show();
     }
 
+    /**
+     * Launches the JavaFX application.
+     *
+     * @param args arguments of the command line (not used)
+     */
     public static void main(String[] args) {
         launch(args);
     }

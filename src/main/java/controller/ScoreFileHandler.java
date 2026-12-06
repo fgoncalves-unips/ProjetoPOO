@@ -65,6 +65,8 @@ public class ScoreFileHandler {
     }
 
     /**
+     * Returns the name of the file with the scores.
+     *
      * @return name of the file with the scores
      */
     public String getFileName() {

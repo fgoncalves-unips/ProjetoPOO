@@ -391,6 +391,8 @@ public class GameController {
     }
 
     /**
+     * Returns the name of the player that got the maximum score, or an empty text if there is none.
+     *
      * @return name of the player that got the maximum score, or an empty text if there is none
      */
     public String getMaxScorePlayerName() {
@@ -398,6 +400,8 @@ public class GameController {
     }
 
     /**
+     * Returns true if the game is over (a player has no life left or gave up).
+     *
      * @return true if the game is over (a player has no life left or gave up)
      */
     public boolean isGameOver() {
@@ -405,6 +409,8 @@ public class GameController {
     }
 
     /**
+     * Returns the player that won the game, or null if the game is not over.
+     *
      * @return the player that won the game, or null if the game is not over
      */
     public Player getWinner() {
@@ -412,6 +418,8 @@ public class GameController {
     }
 
     /**
+     * Returns true if the dice of a combat were rolled and the combat was not resolved yet.
+     *
      * @return true if the dice of a combat were rolled and the combat was not resolved yet
      */
     public boolean isCombatPending() {
@@ -419,6 +427,8 @@ public class GameController {
     }
 
     /**
+     * Returns the power of the attacker in the current combat (value times dice).
+     *
      * @return power of the attacker in the current combat (value times dice)
      */
     public int getAttackerPower() {
@@ -429,6 +439,8 @@ public class GameController {
     }
 
     /**
+     * Returns the power of the defender in the current combat, or 0 if it is a direct attack.
+     *
      * @return power of the defender in the current combat, or 0 if it is a direct attack
      */
     public int getDefenderPower() {
@@ -561,6 +573,8 @@ public class GameController {
     }
 
     /**
+     * Returns the player whose turn it is.
+     *
      * @return player whose turn it is
      */
     public Player getCurrentPlayer() {
@@ -568,6 +582,8 @@ public class GameController {
     }
 
     /**
+     * Returns the player that is waiting for the next turn.
+     *
      * @return player that is waiting for the next turn
      */
     public Player getOpponent() {
@@ -575,6 +591,8 @@ public class GameController {
     }
 
     /**
+     * Returns true if the current player already summoned a card this turn.
+     *
      * @return true if the current player already summoned a card this turn
      */
     public boolean isSummonedThisTurn() {
@@ -582,6 +600,8 @@ public class GameController {
     }
 
     /**
+     * Returns the card that attacks in the current combat, or null if there is no combat.
+     *
      * @return card that attacks in the current combat, or null if there is no combat
      */
     public Card getCombatAttacker() {
@@ -589,6 +609,8 @@ public class GameController {
     }
 
     /**
+     * Returns the card that defends in the current combat, or null (no combat or direct attack).
+     *
      * @return card that defends in the current combat, or null (no combat or direct attack)
      */
     public Card getCombatDefender() {
@@ -596,6 +618,8 @@ public class GameController {
     }
 
     /**
+     * Returns the dice result of the attacker in the current combat.
+     *
      * @return dice result of the attacker in the current combat
      */
     public int getAttackerRoll() {
@@ -603,6 +627,8 @@ public class GameController {
     }
 
     /**
+     * Returns the dice result of the defender in the current combat.
+     *
      * @return dice result of the defender in the current combat
      */
     public int getDefenderRoll() {
@@ -610,6 +636,8 @@ public class GameController {
     }
 
     /**
+     * Returns the first player.
+     *
      * @return first player
      */
     public Player getPlayer1() {
@@ -617,6 +645,8 @@ public class GameController {
     }
 
     /**
+     * Returns the second player.
+     *
      * @return second player
      */
     public Player getPlayer2() {
@@ -624,6 +654,8 @@ public class GameController {
     }
 
     /**
+     * Returns the dice used in the combats.
+     *
      * @return dice used in the combats
      */
     public Dice getDice() {
@@ -631,6 +663,8 @@ public class GameController {
     }
 
     /**
+     * Returns the difficulty of the match.
+     *
      * @return difficulty of the match
      */
     public Difficulty getDifficulty() {
@@ -649,6 +683,8 @@ public class GameController {
     }
 
     /**
+     * Returns the final scores of the games that already ended.
+     *
      * @return final scores of the games that already ended
      */
     public List<Integer> getScoreHistory() {

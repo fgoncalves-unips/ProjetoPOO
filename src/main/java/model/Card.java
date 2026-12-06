@@ -86,6 +86,8 @@ public abstract class Card {
     public abstract String getSpecialDescription();
 
     /**
+     * Returns the name of the card.
+     *
      * @return name of the card
      */
     public String getName() {
@@ -93,6 +95,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the name of the card.
+     *
      * @param name new name of the card
      */
     public void setName(String name) {
@@ -100,6 +104,8 @@ public abstract class Card {
     }
 
     /**
+     * Returns the attack value.
+     *
      * @return attack value
      */
     public int getAttack() {
@@ -107,6 +113,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the attack value.
+     *
      * @param attack new attack value
      */
     public void setAttack(int attack) {
@@ -114,6 +122,8 @@ public abstract class Card {
     }
 
     /**
+     * Returns the defense value.
+     *
      * @return defense value
      */
     public int getDefense() {
@@ -121,6 +131,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the defense value.
+     *
      * @param defense new defense value
      */
     public void setDefense(int defense) {
@@ -128,6 +140,8 @@ public abstract class Card {
     }
 
     /**
+     * Returns the theme of the card.
+     *
      * @return theme of the card
      */
     public Theme getTheme() {
@@ -135,6 +149,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the theme of the card.
+     *
      * @param theme new theme of the card
      */
     public void setTheme(Theme theme) {
@@ -142,6 +158,8 @@ public abstract class Card {
     }
 
     /**
+     * Returns the current mode of the card.
+     *
      * @return current mode of the card
      */
     public Mode getMode() {
@@ -149,6 +167,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the mode of the card.
+     *
      * @param mode new mode of the card
      */
     public void setMode(Mode mode) {
@@ -156,6 +176,8 @@ public abstract class Card {
     }
 
     /**
+     * Returns the turns since the last mode change.
+     *
      * @return turns since the last mode change
      */
     public int getTurnsSinceModeChange() {
@@ -163,6 +185,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the turns since the last mode change.
+     *
      * @param turnsSinceModeChange turns since the last mode change
      */
     public void setTurnsSinceModeChange(int turnsSinceModeChange) {
@@ -170,6 +194,8 @@ public abstract class Card {
     }
 
     /**
+     * Returns the short description of the card.
+     *
      * @return short description of the card
      */
     public String getDescription() {
@@ -177,6 +203,8 @@ public abstract class Card {
     }
 
     /**
+     * Sets the description of the card.
+     *
      * @param description new description of the card
      */
     public void setDescription(String description) {

@@ -86,6 +86,8 @@ public class Deck {
     }
 
     /**
+     * Returns the cards in the deck.
+     *
      * @return cards in the deck
      */
     public List<Card> getCards() {
@@ -93,6 +95,8 @@ public class Deck {
     }
 
     /**
+     * Sets the cards of the deck.
+     *
      * @param cards new cards of the deck
      */
     public void setCards(List<Card> cards) {

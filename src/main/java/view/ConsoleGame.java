@@ -22,6 +22,12 @@ public class ConsoleGame {
     private static Scanner scanner = new Scanner(System.in);
 
     /**
+     * Creates the console game. It is not used, because the game runs in the static main method.
+     */
+    public ConsoleGame() {
+    }
+
+    /**
      * Starts the game in the console.
      *
      * @param args not used

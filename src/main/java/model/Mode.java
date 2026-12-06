@@ -15,6 +15,8 @@ public enum Mode {
     private final String displayName;
 
     /**
+     * Creates a card mode with the name shown in the interface.
+     *
      * @param displayName name shown in the interface
      */
     Mode(String displayName) {
@@ -22,6 +24,8 @@ public enum Mode {
     }
 
     /**
+     * Returns the name shown in the interface.
+     *
      * @return name shown in the interface
      */
     public String getDisplayName() {

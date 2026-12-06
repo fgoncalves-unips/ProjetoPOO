@@ -19,6 +19,8 @@ public enum Difficulty {
     private final int buyCost;
 
     /**
+     * Creates a difficulty level with its name and the cost of buying a card.
+     *
      * @param displayName name shown in the interface
      * @param buyCost     points needed to buy a card
      */
@@ -28,6 +30,8 @@ public enum Difficulty {
     }
 
     /**
+     * Returns the name shown in the interface.
+     *
      * @return name shown in the interface
      */
     public String getDisplayName() {
@@ -35,6 +39,8 @@ public enum Difficulty {
     }
 
     /**
+     * Returns the points needed to buy a card.
+     *
      * @return points needed to buy a card
      */
     public int getBuyCost() {
