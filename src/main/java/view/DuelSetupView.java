@@ -12,24 +12,22 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
-import model.Difficulty;
 import model.HeroCard;
 import model.MonsterCard;
 import model.Theme;
 
 /**
- * Screen where the players write their names and choose the deck and the difficulty
- * before starting the duel. It also shows the maximum score.
+ * First step of a new duel: the players write their names and choose the deck.
+ * The difficulty is chosen in the next screen ({@link DifficultiesView}).
+ * It also shows the maximum score.
  */
 public class DuelSetupView extends BorderPane {
 
     private Theme theme1;
     private Theme theme2;
-    private Difficulty selectedDifficulty;
 
     private HBox decksRow1;
     private HBox decksRow2;
-    private HBox difficultyOptions;
 
     /**
      * Creates the setup screen, filled with the choices of the last match.
@@ -40,7 +38,6 @@ public class DuelSetupView extends BorderPane {
         GameController controller = navigator.getController();
         this.theme1 = controller.getPlayer1().getDeckTheme();
         this.theme2 = controller.getPlayer2().getDeckTheme();
-        this.selectedDifficulty = controller.getDifficulty();
 
         setPadding(new Insets(24, 48, 28, 48));
 
@@ -89,16 +86,6 @@ public class DuelSetupView extends BorderPane {
                 createPlayerPanel("JOGADOR 2", txtName2, decksRow2));
         playersRow.setAlignment(Pos.CENTER);
 
-        // difficulty
-        Label lblDifficulty = new Label("DIFICULDADE");
-        lblDifficulty.getStyleClass().add("caps-subtitle");
-        difficultyOptions = new HBox(10);
-        difficultyOptions.setAlignment(Pos.CENTER);
-        showDifficulties();
-        VBox difficultyPanel = new VBox(10, lblDifficulty, difficultyOptions);
-        difficultyPanel.getStyleClass().add("panel-card");
-        difficultyPanel.setMinWidth(350);
-
         // maximum score
         Label lblRecordTitle = new Label("PONTUAÇÃO MÁXIMA");
         lblRecordTitle.getStyleClass().add("caps-subtitle");
@@ -122,7 +109,7 @@ public class DuelSetupView extends BorderPane {
         recordPanel.getStyleClass().add("panel-card");
         recordPanel.setMinWidth(350);
 
-        HBox infoRow = new HBox(24, difficultyPanel, recordPanel);
+        HBox infoRow = new HBox(24, recordPanel);
         infoRow.setAlignment(Pos.CENTER);
 
         VBox center = new VBox(18, playersRow, infoRow);
@@ -135,7 +122,7 @@ public class DuelSetupView extends BorderPane {
         lblError.setVisible(false);
         lblError.setManaged(false);
 
-        Button btnStart = new Button("INICIAR DUELO");
+        Button btnStart = new Button("ESCOLHER DIFICULDADE");
         btnStart.getStyleClass().add("btn-primary");
         btnStart.setMinWidth(260);
         btnStart.setOnAction(e -> {
@@ -153,7 +140,8 @@ public class DuelSetupView extends BorderPane {
                 lblError.setManaged(true);
                 return;
             }
-            navigator.startMatch(name1, theme1, name2, theme2, selectedDifficulty);
+            navigator.saveDuelSetup(name1, theme1, name2, theme2);
+            navigator.goToDifficulties();
         });
 
         VBox bottom = new VBox(8, lblError, btnStart);
@@ -221,34 +209,6 @@ public class DuelSetupView extends BorderPane {
                 theme2 = theme;
             }
             showDecks();
-        });
-        return option;
-    }
-
-    // draws the difficulty options again, to show the selected one
-    private void showDifficulties() {
-        difficultyOptions.getChildren().setAll(
-                createDifficultyOption(Difficulty.EASY, "Fácil"),
-                createDifficultyOption(Difficulty.NORMAL, "Normal"),
-                createDifficultyOption(Difficulty.HARD, "Difícil"));
-    }
-
-    private VBox createDifficultyOption(Difficulty difficulty, String name) {
-        boolean active = selectedDifficulty == difficulty;
-
-        Label lblName = new Label(name);
-        lblName.setStyle("-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: "
-                + (active ? "#131c29" : "#e3f0ea") + ";");
-        Label lblCost = new Label("compra " + difficulty.getBuyCost() + " pts");
-        lblCost.setStyle("-fx-font-size: 9px; -fx-text-fill: " + (active ? "#334155" : "#8da1b2") + ";");
-
-        VBox option = new VBox(2, lblName, lblCost);
-        option.setAlignment(Pos.CENTER);
-        option.setMinWidth(98);
-        option.getStyleClass().add(active ? "difficulty-option-active" : "difficulty-option");
-        option.setOnMouseClicked(e -> {
-            selectedDifficulty = difficulty;
-            showDifficulties();
         });
         return option;
     }

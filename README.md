@@ -145,7 +145,8 @@ As pontuações ficam guardadas no ficheiro **`scores.csv`**, na pasta do projet
 
 1. Abrir a pasta `ProjetoPOO` no **IntelliJ IDEA** como projeto Maven e esperar que o Maven carregue as dependências do `pom.xml`.
 2. Executar a classe `view.Main` (em `src/main/java/view/Main.java`), com o botão ▶ ao lado do método `main`.
-3. No menu, carregar em **INICIAR**, escrever o nome de cada jogador, escolher o baralho e a dificuldade e carregar em **INICIAR DUELO**.
+3. No menu, carregar em **INICIAR**, escrever o nome de cada jogador, escolher o baralho e carregar em **ESCOLHER DIFICULDADE**.
+4. Escolher a dificuldade (cada cartão mostra o que muda) e carregar em **COMEÇAR DUELO**.
 
 Em alternativa, pelo Maven: no IntelliJ, abrir o painel **Maven** (View › Tool Windows › Maven) e executar **Plugins › javafx › javafx:run**. Num terminal com o Maven instalado, na pasta do projeto:
 

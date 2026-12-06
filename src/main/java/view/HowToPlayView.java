@@ -56,7 +56,8 @@ public class HowToPlayView extends BorderPane {
     }
 
     /**
-     * Creates the grid with the 9 rules of the game. It is also used by the board,
+     * Creates the grid with the 6 rules of the game, in the order they happen in a duel.
+     * It is also used by the board,
      * to show the rules during a match.
      *
      * @return grid with the rules
@@ -68,38 +69,59 @@ public class HowToPlayView extends BorderPane {
         grid.setVgap(16);
 
         grid.add(createRule(1, "Objetivo",
-                "Duelo de 2 jogadores no mesmo computador. Cada um começa com " + Player.STARTING_LIFE
-                        + " de vida (LP). Ganha quem deixar o rival sem vida. Se já ninguém puder atacar, "
-                        + "ganha a maior pontuação."), 0, 0);
-        grid.add(createRule(2, "Um turno",
-                "Começas com " + GameController.STARTING_HAND + " cartas na mão. Em cada turno ganhas +"
-                        + Player.POINTS_PER_TURN + " pontos, podes comprar 1 carta e invocar 1 carta, "
-                        + "em ataque ou em defesa."), 1, 0);
-        grid.add(createRule(3, "Poder = valor × dado",
-                "Cada lado lança um dado de 6 faces. O valor da carta (ATQ em ataque, DEF em defesa) "
-                        + "multiplica o resultado."), 2, 0);
-        grid.add(createRule(4, "Combate",
-                "Só cartas em ataque atacam, uma vez por turno, e ninguém ataca no seu 1.º turno. "
-                        + "O maior poder destrói o outro; empate destrói ambos."), 0, 1);
-        grid.add(createRule(5, "Perder vida",
-                "Campo do rival vazio: dano direto igual ao poder. Carta em ataque destruída tira vida "
-                        + "igual ao seu valor. Em defesa, não tira vida."), 1, 1);
-        grid.add(createRule(6, "Pontos",
-                "+" + Player.POINTS_PER_TURN + " por turno e +" + GameController.POINTS_PER_VICTORY
-                        + " por cada carta do rival destruída. Servem para comprar cartas e fazer reroll."), 2, 1);
-        grid.add(createRule(7, "Reroll",
-                "Depois de lançados os dados, o atacante pode gastar " + GameController.REROLL_COST
-                        + " pontos para lançar o seu dado outra vez."), 0, 2);
-        grid.add(createRule(8, "Dificuldades",
-                "Fácil, Normal e Difícil mudam o custo de comprar (5, 10 ou 15 pontos), "
-                        + "quando se pode mudar o modo e quando se pode atacar."), 1, 2);
-        grid.add(createRule(9, "Pontuação",
-                "Pontuação = vida restante + pontos. No fim, a do vencedor é registada e a maior "
-                        + "aparece como pontuação máxima."), 2, 2);
+                "Duelo de 2 jogadores no mesmo computador.",
+                "Cada jogador começa com " + Player.STARTING_LIFE + " LP (pontos de vida).",
+                "Ganha quem deixar o rival com 0 LP.",
+                "Se já nenhum jogador puder atacar, ganha quem tiver a maior pontuação."), 0, 0);
+        grid.add(createRule(2, "Preparação",
+                "Antes do duelo, cada jogador escolhe o nome e o baralho.",
+                "Há 2 baralhos de 5 cartas: Heróis e Monstros.",
+                "Cada jogador começa com " + GameController.STARTING_HAND + " cartas na mão e 0 pontos.",
+                "Por fim, escolhem a dificuldade, que muda algumas regras."), 1, 0);
+        grid.add(createRule(3, "As cartas",
+                "Cada carta tem dois valores:",
+                "ATQ (ataque): usado quando a carta está em modo ataque.",
+                "DEF (defesa): usado quando a carta está em modo defesa.",
+                "Só as cartas em modo ataque podem atacar."), 2, 0);
+        grid.add(createRule(4, "O teu turno",
+                "Passo a passo:",
+                "1. Ganhas +" + Player.POINTS_PER_TURN + " pontos.",
+                "2. Podes comprar 1 carta do baralho (o preço depende da dificuldade).",
+                "3. Podes invocar 1 carta da mão para um dos " + Player.FIELD_SLOTS
+                        + " lugares do campo, em ataque ou em defesa.",
+                "4. Podes mudar o modo das tuas cartas, se a dificuldade deixar.",
+                "5. Atacas com as cartas em modo ataque, uma vez cada. Ninguém ataca no 1.º turno.",
+                "6. Terminas o turno e joga o rival."), 0, 1);
+        grid.add(createRule(5, "Combate",
+                "Cada lado lança um dado de 6 faces. Poder = valor da carta × dado.",
+                "Exemplo: ATQ 7 × dado 4 = 28 contra DEF 5 × dado 3 = 15. Ganha o atacante.",
+                "Ganhas: a carta do rival é destruída. Se estava em ataque, o rival perde LP igual "
+                        + "ao valor dela. Em defesa, não perde LP.",
+                "Perdes: a tua carta é destruída e perdes LP igual ao valor dela.",
+                "Empate: as duas cartas são destruídas.",
+                "Campo do rival vazio: o rival perde LP igual ao teu poder.",
+                "Reroll: depois de ver os dados, podes pagar " + GameController.REROLL_COST
+                        + " pontos para lançar o teu dado outra vez."), 1, 1);
+        grid.add(createRule(6, "Pontos e pontuação",
+                "Os pontos servem para comprar cartas e fazer reroll.",
+                "+" + Player.POINTS_PER_TURN + " pontos no início de cada turno.",
+                "+" + GameController.POINTS_PER_VICTORY + " pontos por cada carta do rival que destruíres.",
+                "Pontuação final = LP restantes + pontos.",
+                "A pontuação do vencedor fica guardada e a maior aparece como pontuação máxima."), 2, 1);
         return grid;
     }
 
-    private static VBox createRule(int number, String title, String text) {
+    /**
+     * Creates the card of one rule: a number, a title, a short introduction
+     * and a list of lines. Lines that do not start with a number get a "-" in front.
+     *
+     * @param number number of the rule
+     * @param title  title of the rule
+     * @param intro  first sentence of the rule
+     * @param lines  details of the rule
+     * @return card with the rule
+     */
+    private static VBox createRule(int number, String title, String intro, String... lines) {
         Label badge = new Label(String.valueOf(number));
         badge.getStyleClass().add("rule-number-badge");
 
@@ -107,11 +129,23 @@ public class HowToPlayView extends BorderPane {
         lblTitle.getStyleClass().add("card-title");
         lblTitle.setStyle("-fx-font-size: 19px;");
 
-        Label lblText = new Label(text);
-        lblText.getStyleClass().add("secondary-text");
-        lblText.setWrapText(true);
+        Label lblIntro = new Label(intro);
+        lblIntro.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #e3f0ea;");
+        lblIntro.setWrapText(true);
 
-        VBox card = new VBox(8, badge, lblTitle, lblText);
+        VBox list = new VBox(5);
+        for (String line : lines) {
+            String text = line;
+            if (!Character.isDigit(line.charAt(0))) {
+                text = "- " + line;
+            }
+            Label lblLine = new Label(text);
+            lblLine.getStyleClass().add("secondary-text");
+            lblLine.setWrapText(true);
+            list.getChildren().add(lblLine);
+        }
+
+        VBox card = new VBox(8, badge, lblTitle, lblIntro, list);
         card.getStyleClass().add("panel-card");
         card.setPrefWidth(350);
         card.setMinHeight(150);

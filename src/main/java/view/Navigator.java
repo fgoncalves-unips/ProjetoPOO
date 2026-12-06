@@ -59,14 +59,15 @@ public class Navigator {
     }
 
     /**
-     * Shows the screen to choose the difficulty.
+     * Shows the screen to choose the difficulty. It is the second step of a new duel,
+     * after the names and the decks were saved with {@link #saveDuelSetup}.
      */
     public void goToDifficulties() {
         show(new DifficultiesView(this));
     }
 
     /**
-     * Shows the screen to set up the duel (names, decks and difficulty).
+     * Shows the screen to set up the duel (names and decks).
      */
     public void goToDuelSetup() {
         show(new DuelSetupView(this));
@@ -82,15 +83,15 @@ public class Navigator {
     }
 
     /**
-     * Starts a new match with the chosen names, decks and difficulty and shows the board.
+     * Saves the names and the decks chosen in the setup of the duel.
+     * An empty name is replaced by "Jogador 1" or "Jogador 2".
      *
-     * @param name1      name of player 1
-     * @param theme1     deck of player 1
-     * @param name2      name of player 2
-     * @param theme2     deck of player 2
-     * @param difficulty difficulty of the match
+     * @param name1  name of player 1
+     * @param theme1 deck of player 1
+     * @param name2  name of player 2
+     * @param theme2 deck of player 2
      */
-    public void startMatch(String name1, Theme theme1, String name2, Theme theme2, Difficulty difficulty) {
+    public void saveDuelSetup(String name1, Theme theme1, String name2, Theme theme2) {
         Player player1 = controller.getPlayer1();
         Player player2 = controller.getPlayer2();
 
@@ -106,8 +107,16 @@ public class Navigator {
         }
         player1.setDeckTheme(theme1);
         player2.setDeckTheme(theme2);
-        controller.setDifficulty(difficulty);
+    }
 
+    /**
+     * Starts a new match with the saved names and decks and the chosen difficulty,
+     * and shows the board.
+     *
+     * @param difficulty difficulty of the match
+     */
+    public void startMatch(Difficulty difficulty) {
+        controller.setDifficulty(difficulty);
         controller.startGame();
         show(new BoardView(this));
     }

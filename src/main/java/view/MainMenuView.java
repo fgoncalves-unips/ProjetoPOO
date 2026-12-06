@@ -14,7 +14,7 @@ import model.HeroCard;
 import model.MonsterCard;
 
 /**
- * Main menu of the game, with the buttons to start, see the difficulties or exit.
+ * Main menu of the game, with the buttons to start a duel, see the rules or exit.
  */
 public class MainMenuView extends BorderPane {
 
@@ -51,11 +51,6 @@ public class MainMenuView extends BorderPane {
         btnStart.setMinWidth(280);
         btnStart.setOnAction(e -> navigator.goToDuelSetup());
 
-        Button btnDifficulties = new Button("DIFICULDADES");
-        btnDifficulties.getStyleClass().add("btn-secondary");
-        btnDifficulties.setMinWidth(280);
-        btnDifficulties.setOnAction(e -> navigator.goToDifficulties());
-
         Button btnRules = new Button("REGRAS");
         btnRules.getStyleClass().add("btn-secondary");
         btnRules.setMinWidth(280);
@@ -66,7 +61,7 @@ public class MainMenuView extends BorderPane {
         btnExit.setMinWidth(280);
         btnExit.setOnAction(e -> navigator.exit());
 
-        VBox buttons = new VBox(12, btnStart, btnRules, btnDifficulties, btnExit);
+        VBox buttons = new VBox(12, btnStart, btnRules, btnExit);
         buttons.setAlignment(Pos.CENTER);
 
         VBox center = new VBox(22, top, fan, buttons);
