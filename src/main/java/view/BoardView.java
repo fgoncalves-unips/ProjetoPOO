@@ -508,14 +508,19 @@ public class BoardView extends StackPane {
             message = "Campo vazio - dano direto de " + attackPower + " LP";
         } else if (attackPower > defensePower) {
             if (defender.getMode() == Mode.ATTACK) {
-                message = "Defensor destruído, perde " + defender.currentValue() + " LP - +"
+                message = "Carta atacada destruída, o rival perde " + (attackPower - defensePower) + " LP - +"
                         + GameController.POINTS_PER_VICTORY + " pontos";
             } else {
-                message = "Defensor destruído - estava em DEFESA, sem dano - +"
+                message = "Carta atacada destruída - estava em DEFESA, sem dano - +"
                         + GameController.POINTS_PER_VICTORY + " pontos";
             }
         } else if (defensePower > attackPower) {
-            message = "Atacante destruído, perdes " + attacker.currentValue() + " LP";
+            if (defender.getMode() == Mode.ATTACK) {
+                message = "Atacante destruído, perdes " + (defensePower - attackPower) + " LP";
+            } else {
+                message = "Ataque bloqueado pela DEFESA - a tua carta sobrevive, perdes "
+                        + (defensePower - attackPower) + " LP";
+            }
         } else {
             message = "Empate - ambas as cartas foram destruídas";
         }

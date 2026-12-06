@@ -25,8 +25,9 @@ Projeto desenvolvido no âmbito da unidade curricular de **Programação Orienta
     4. **Combate:** Apenas cartas em modo **Ataque** podem atacar, cada uma uma vez por turno. Nenhum jogador ataca no seu **1.º turno**. Cada lado lança um dado de 6 faces (`Dice`) e calcula-se:
        $$\text{Poder} = \text{Valor Atual (ATQ ou DEF)} \times \text{Dado (1 a 6)}$$
 * **Resolução dos Duelos:**
-    * **Atacante > Defensor:** O defensor é destruído. Se estava em **Ataque**, o dono perde vida igual ao seu valor; se estava em **Defesa**, não perde vida. O atacante ganha **+20 pontos**.
-    * **Defensor > Atacante:** A carta atacante é destruída e o dono perde vida igual ao seu valor.
+    * **Carta atacante ganha:** A carta atacada é destruída. Se estava em **Ataque**, o dono perde vida igual à **diferença dos poderes**; se estava em **Defesa**, não perde vida. O atacante ganha **+20 pontos**.
+    * **Carta atacada ganha:** O dono da carta atacante perde vida igual à **diferença dos poderes**. Se a carta atacada estava em **Ataque**, a carta atacante é destruída; se estava em **Defesa**, o ataque é bloqueado e a carta atacante sobrevive.
+    * **Exemplo:** ATQ 7 × dado 4 = 28 contra uma carta em Ataque com ATQ 5 × dado 3 = 15. A carta atacada é destruída e o dono perde 28 - 15 = **13** de vida.
     * **Empate:** Ambas as cartas são destruídas.
     * **Campo adversário vazio:** O ataque causa **dano direto** à vida do rival igual ao poder do atacante (sem os +20 pontos, que só se ganham ao destruir uma carta).
 * **Reroll:** Depois de lançados os dados, o atacante pode gastar **30 pontos** para relançar o seu dado.

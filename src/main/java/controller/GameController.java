@@ -263,9 +263,11 @@ public class GameController {
     /**
      * Resolves a combat between two cards, using the dice already rolled in startCombat
      * (if the combat was not started yet, it is started here).
-     * Attacker wins: the defender is destroyed, its owner loses life equal to its value if it was
-     * in attack mode, and the attacker's owner gets 20 points.
-     * Defender wins: the attacker is destroyed and its owner loses life equal to its value.
+     * Attacker wins: the defender is destroyed and, if it was in attack mode, its owner loses life
+     * equal to the difference between the two powers. The attacker's owner gets 20 points.
+     * Defender wins: the attacker's owner loses life equal to the difference between the two powers.
+     * The attacker is destroyed only if the defender was in attack mode; a card in defense mode
+     * blocks the attack without destroying the attacker.
      * Tie: both cards are destroyed.
      * If there is no defender, the opponent loses life equal to the attacker's power.
      *
@@ -287,12 +289,14 @@ public class GameController {
             if (attackPower > defensePower) {
                 opponent.destroyCardOnField(findSlot(opponent, defender));
                 if (defender.getMode() == Mode.ATTACK) {
-                    loseLife(opponent, defender.currentValue());
+                    loseLife(opponent, attackPower - defensePower);
                 }
                 currentPlayer.earnPoints(POINTS_PER_VICTORY);
             } else if (defensePower > attackPower) {
-                currentPlayer.destroyCardOnField(findSlot(currentPlayer, attacker));
-                loseLife(currentPlayer, attacker.currentValue());
+                if (defender.getMode() == Mode.ATTACK) {
+                    currentPlayer.destroyCardOnField(findSlot(currentPlayer, attacker));
+                }
+                loseLife(currentPlayer, defensePower - attackPower);
             } else {
                 opponent.destroyCardOnField(findSlot(opponent, defender));
                 currentPlayer.destroyCardOnField(findSlot(currentPlayer, attacker));

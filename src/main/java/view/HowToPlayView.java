@@ -82,7 +82,8 @@ public class HowToPlayView extends BorderPane {
                 "Cada carta tem dois valores:",
                 "ATQ (ataque): usado quando a carta está em modo ataque.",
                 "DEF (defesa): usado quando a carta está em modo defesa.",
-                "Só as cartas em modo ataque podem atacar."), 2, 0);
+                "Só as cartas em modo ataque podem atacar.",
+                "Uma carta em defesa protege a tua vida: se for destruída, não perdes LP."), 2, 0);
         grid.add(createRule(4, "O teu turno",
                 "Passo a passo:",
                 "1. Ganhas +" + Player.POINTS_PER_TURN + " pontos.",
@@ -94,10 +95,13 @@ public class HowToPlayView extends BorderPane {
                 "6. Terminas o turno e joga o rival."), 0, 1);
         grid.add(createRule(5, "Combate",
                 "Cada lado lança um dado de 6 faces. Poder = valor da carta × dado.",
-                "Exemplo: ATQ 7 × dado 4 = 28 contra DEF 5 × dado 3 = 15. Ganha o atacante.",
+                "Exemplo: ATQ 7 × dado 4 = 28 contra ATQ 5 × dado 3 = 15. Ganha o atacante "
+                        + "e o rival perde 28 - 15 = 13 LP.",
                 "Ganhas: a carta do rival é destruída. Se estava em ataque, o rival perde LP igual "
-                        + "ao valor dela. Em defesa, não perde LP.",
-                "Perdes: a tua carta é destruída e perdes LP igual ao valor dela.",
+                        + "à diferença dos poderes. Em defesa, não perde LP.",
+                "Perdes: perdes LP igual à diferença dos poderes. Contra uma carta em ataque, "
+                        + "a tua carta é destruída. Contra uma carta em defesa, o ataque é bloqueado "
+                        + "e a tua carta sobrevive.",
                 "Empate: as duas cartas são destruídas.",
                 "Campo do rival vazio: o rival perde LP igual ao teu poder.",
                 "Reroll: depois de ver os dados, podes pagar " + GameController.REROLL_COST
